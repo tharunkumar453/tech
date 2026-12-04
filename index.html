@@ -1,0 +1,2736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESPARX 2K26 | Dept. of ECE, University College of Engineering Kakinada (A), JNTUK</title>
+  <link rel="icon" type="image/png" href="jntuk-logo.png" />
+
+  <!-- Google Fonts: Merriweather (Formal Serif) & Inter (Clean Sans-Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              900: '#0b2241',
+              800: '#123c69',
+              700: '#1a4f88',
+              50: '#eef3f9'
+            },
+            gold: {
+              500: '#c99700',
+              600: '#a87d00',
+              100: '#fbf5e0'
+            },
+            crimson: {
+              700: '#9b1c1c',
+              800: '#7f1d1d'
+            },
+            slatebg: '#f4f6f9'
+          },
+          fontFamily: {
+            serif: ['Merriweather', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f4f6f9;
+      color: #1f2937;
+    }
+
+    /* Official Announcements Marquee Ticker */
+    .ticker-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+    }
+    .ticker-move {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5rem;
+      animation: tickerScroll 36s linear infinite;
+      padding-left: 100%;
+    }
+    .ticker-wrap:hover .ticker-move {
+      animation-play-state: paused;
+    }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Custom subtle scrollbar for Notice Board */
+    .notice-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .notice-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .notice-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    .notice-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Print styling for Official Provisional Delegate Registration Slip */
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    @media print {
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        background: #ffffff !important;
+      }
+
+      /* Remove the rest of the page from layout flow so no blank pages print */
+      body > *:not(#app-modal) {
+        display: none !important;
+      }
+
+      #app-modal {
+        position: static !important;
+        inset: auto !important;
+        display: block !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        backdrop-filter: none !important;
+      }
+
+      #app-modal > div {
+        max-width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+
+      #modal-body {
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+
+      #printable-slip {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 18px !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      #printable-slip, #printable-slip * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      #printable-slip img {
+        max-width: 100% !important;
+        page-break-inside: avoid;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slatebg text-gray-800 antialiased">
+
+  <!-- ===================================================================== -->
+  <!-- 1. TOP UTILITY BAR (#0b2241)                                          -->
+  <!-- ===================================================================== -->
+  <div class="bg-navy-900 text-gray-200 text-xs border-b border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <!-- Left Contact & Dates -->
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <a href="mailto:esparx2k26fest@gmail.com" class="hover:text-gold-500 transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-gold-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <span>esparx2k26fest@gmail.com</span>
+        </a>
+        <span class="hidden sm:inline text-gray-500">|</span>
+        <span class="flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-gold-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          <span>Helpdesk: +91 7093654420</span>
+        </span>
+        <span class="hidden md:inline text-gray-500">|</span>
+        <span class="hidden md:inline-flex items-center gap-1.5 font-medium text-white">
+          <svg class="w-3.5 h-3.5 text-gold-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span>Symposium Dates: December 22–23, 2026</span>
+        </span>
+      </div>
+
+      <!-- Right Quick Links & CTA -->
+      <div class="flex items-center gap-3">
+        <a href="https://www.jntucek.ac.in" target="_blank" rel="noopener noreferrer" class="hover:text-gold-500 transition hidden sm:inline">JNTUCEK Home</a>
+        <span class="hidden sm:inline text-gray-500">|</span>
+        <a href="brochure.pdf" download=="ESPARX-2K26-Brochure.pdf" class="hover:text-gold-500 transition flex items-center gap-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>Download Brochure</span>
+        </a>
+        <button type="button" onclick="navigateTo('registration')" class="bg-gold-500 hover:bg-gold-600 text-navy-900 font-bold px-3 py-1 rounded text-xs transition shadow-sm">
+          Register Online
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. OFFICIAL MASTHEAD HEADER (WHITE - DUAL LOGO)                       -->
+  <!-- ===================================================================== -->
+  <!-- ===================================================================== -->
+  <!-- 2. OFFICIAL MASTHEAD HEADER (BALANCED 3-COLUMN INSTITUTIONAL LAYOUT)  -->
+  <!-- ===================================================================== -->
+  <header class="bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
+      <div class="grid grid-cols-1 lg:grid-cols-[220px_1fr_220px] items-center gap-3 lg:gap-4">
+
+        <!-- Left: JNTUK Official Logo -->
+        <div class="flex items-center justify-center lg:justify-start">
+          <img
+            src="jntuk-logo.png"
+            alt="JNTUK Official Logo"
+            class="h-20 sm:h-24 w-auto object-contain mix-blend-multiply"
+            onerror="this.style.display='none'"
+          />
+        </div>
+
+        <!-- Center: Formal Academic Hierarchy -->
+        <div class="text-center space-y-1">
+          <p class="text-[11px] sm:text-xs font-bold tracking-[0.12em] text-navy-800 uppercase">
+            Jawaharlal Nehru Technological University Kakinada
+          </p>
+
+          <h1 class="font-serif text-xl sm:text-2xl lg:text-[26px] font-bold text-navy-900 leading-snug">
+            University College of Engineering Kakinada
+            <span class="text-navy-800 font-normal text-base sm:text-lg">(Autonomous)</span>
+          </h1>
+
+          <p class="text-xs sm:text-sm font-semibold text-navy-900 tracking-wide">
+            Department of Electronics &amp; Communication Engineering
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-2 pt-0.5 text-[11px] text-gray-600">
+            <span class="bg-gold-100 text-gold-600 border border-gold-500/30 font-semibold px-2 py-0.5 rounded-sm">
+              NAAC 'A+' Accredited
+            </span>
+            <span class="text-gray-300">&bull;</span>
+            <span class="font-medium text-gray-700">Est. 1946</span>
+            <span class="text-gray-300">&bull;</span>
+            <span class="font-medium text-navy-800">Kakinada, Andhra Pradesh</span>
+          </div>
+        </div>
+
+        <!-- Right: ESPARX 2K26 Official Logo (Trims excess top/bottom whitespace) -->
+        <div class="flex items-center justify-center lg:justify-end">
+          <div class="h-20 sm:h-24 w-52 sm:w-56 overflow-hidden flex items-center justify-center">
+            <img
+              src="esparx_logo2.png"
+              alt="ESPARX 2K26 Official Logo"
+              class="w-full h-auto object-contain mix-blend-multiply"
+              onerror="this.style.display='none'"
+            />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 3. STICKY PRIMARY NAVIGATION BAR (#123c69 with gold bottom border)    -->
+  <!-- ===================================================================== -->
+  <nav class="sticky top-0 z-40 bg-navy-800 text-white border-b-4 border-gold-500 shadow-md" aria-label="Primary Navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-12">
+        <!-- Desktop Nav Links -->
+        <div class="hidden md:flex items-center space-x-1" id="desktop-nav">
+          <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-btn px-4 py-3 text-sm font-medium transition border-b-2 border-transparent hover:bg-navy-900">Home</button>
+          <button type="button" data-nav="about" onclick="navigateTo('about')" class="nav-btn px-4 py-3 text-sm font-medium transition border-b-2 border-transparent hover:bg-navy-900">About</button>
+          <button type="button" data-nav="workshops" onclick="navigateTo('workshops')" class="nav-btn px-4 py-3 text-sm font-medium transition border-b-2 border-transparent hover:bg-navy-900">Workshops</button>
+          <button type="button" data-nav="contests" onclick="navigateTo('contests')" class="nav-btn px-4 py-3 text-sm font-medium transition border-b-2 border-transparent hover:bg-navy-900">Contests</button>
+          <button type="button" data-nav="details" onclick="navigateTo('details')" class="nav-btn px-4 py-3 text-sm font-medium transition border-b-2 border-transparent hover:bg-navy-900">Details &amp; Schedule</button>
+          <button type="button" data-nav="registration" onclick="navigateTo('registration')" class="nav-btn px-4 py-3 text-sm font-medium transition border-b-2 border-transparent hover:bg-navy-900 flex items-center gap-1.5">
+            <span>Registration</span>
+            <span id="nav-cart-badge" class="hidden bg-gold-500 text-navy-900 text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+          </button>
+          <button type="button" data-nav="contact" onclick="navigateTo('contact')" class="nav-btn px-4 py-3 text-sm font-medium transition border-b-2 border-transparent hover:bg-navy-900">Contact</button>
+        </div>
+
+        <!-- Mobile Menu Brand + Toggle -->
+        <div class="flex md:hidden items-center justify-between w-full">
+          <span class="font-serif font-bold text-sm tracking-wide">ESPARX 2K26 Portal</span>
+          <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="p-2 rounded text-gray-200 hover:bg-navy-900 focus:outline-none" aria-label="Toggle Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path id="mobile-menu-icon" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Right Institutional Tag (Desktop) -->
+        <div class="hidden lg:flex items-center text-xs text-gray-300">
+          <span>Dept. of ECE &bull; Official Portal</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-t border-navy-700 px-4 py-2 space-y-1">
+      <button type="button" data-nav="home" onclick="navigateTo('home'); toggleMobileMenu(false);" class="mobile-nav-btn block w-full text-left px-3 py-2.5 rounded text-sm font-medium hover:bg-navy-800">Home</button>
+      <button type="button" data-nav="about" onclick="navigateTo('about'); toggleMobileMenu(false);" class="mobile-nav-btn block w-full text-left px-3 py-2.5 rounded text-sm font-medium hover:bg-navy-800">About</button>
+      <button type="button" data-nav="workshops" onclick="navigateTo('workshops'); toggleMobileMenu(false);" class="mobile-nav-btn block w-full text-left px-3 py-2.5 rounded text-sm font-medium hover:bg-navy-800">Workshops</button>
+      <button type="button" data-nav="contests" onclick="navigateTo('contests'); toggleMobileMenu(false);" class="mobile-nav-btn block w-full text-left px-3 py-2.5 rounded text-sm font-medium hover:bg-navy-800">Contests</button>
+      <button type="button" data-nav="details" onclick="navigateTo('details'); toggleMobileMenu(false);" class="mobile-nav-btn block w-full text-left px-3 py-2.5 rounded text-sm font-medium hover:bg-navy-800">Details &amp; Schedule</button>
+      <button type="button" data-nav="registration" onclick="navigateTo('registration'); toggleMobileMenu(false);" class="mobile-nav-btn block w-full text-left px-3 py-2.5 rounded text-sm font-medium hover:bg-navy-800">Registration</button>
+      <button type="button" data-nav="contact" onclick="navigateTo('contact'); toggleMobileMenu(false);" class="mobile-nav-btn block w-full text-left px-3 py-2.5 rounded text-sm font-medium hover:bg-navy-800">Contact</button>
+    </div>
+  </nav>
+
+  
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT CONTAINER (SINGLE-PAGE MULTI-VIEW ROUTER)                -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: HOME                                                        -->
+    <!-- =================================================================== -->
+    <section id="view-home" class="app-view space-y-6">
+
+      <!-- Official Institutional Hero Carousel -->
+      <div class="relative bg-navy-900 rounded-md overflow-hidden shadow-md border border-navy-800">
+        <div id="hero-slides" class="relative min-h-[280px] sm:min-h-[340px]">
+
+          <!-- Slide 1 -->
+          <div class="hero-slide transition-opacity duration-500 p-6 sm:p-10 lg:p-12 flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div class="max-w-2xl z-10">
+              <span class="inline-block bg-gold-500 text-navy-900 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded mb-3">
+                December 22–23, 2026 &bull; UCEK (Autonomous)
+              </span>
+              <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white leading-tight">
+                ESPARX 2K26 — National Level Technical Symposium
+              </h2>
+              <p class="text-gray-200 text-sm sm:text-base mt-3 leading-relaxed">
+                Organized by the Department of Electronics &amp; Communication Engineering, University College of Engineering Kakinada (A), JNTUK. Bringing together innovators, researchers, and engineering students across India.
+              </p>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <button type="button" onclick="navigateTo('registration')" class="bg-gold-500 hover:bg-gold-600 text-navy-900 font-bold px-5 py-2.5 rounded text-sm transition shadow">
+                  Online Registration
+                </button>
+                <a href="brochure.pdf" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 text-white border border-white/30 font-semibold px-5 py-2.5 rounded text-sm transition inline-block">
+                  View Official Brochure
+                </a>
+              </div>
+            </div>
+
+            <!-- Live Symposium Countdown Panel -->
+            <div class="w-full lg:w-auto shrink-0 z-10">
+              <div class="bg-navy-800/90 border border-gold-500/50 rounded-md p-4 sm:p-5 shadow-lg lg:min-w-[330px]">
+                <div class="flex items-center justify-between border-b border-white/15 pb-2.5 mb-4">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-gold-500">Countdown to Inauguration</span>
+                  <span class="text-[10px] font-semibold text-gray-300">09:00 AM IST</span>
+                </div>
+
+                <!-- Active Timer Grid -->
+                <div id="countdown-grid" class="grid grid-cols-4 gap-2.5 text-center">
+                  <div class="bg-navy-900 border border-white/15 rounded px-2 py-3">
+                    <span id="cd-days" class="block font-serif text-2xl sm:text-3xl font-bold text-white tabular-nums">00</span>
+                    <span class="block text-[10px] uppercase tracking-wider text-gold-500 font-semibold mt-1">Days</span>
+                  </div>
+                  <div class="bg-navy-900 border border-white/15 rounded px-2 py-3">
+                    <span id="cd-hours" class="block font-serif text-2xl sm:text-3xl font-bold text-white tabular-nums">00</span>
+                    <span class="block text-[10px] uppercase tracking-wider text-gold-500 font-semibold mt-1">Hours</span>
+                  </div>
+                  <div class="bg-navy-900 border border-white/15 rounded px-2 py-3">
+                    <span id="cd-mins" class="block font-serif text-2xl sm:text-3xl font-bold text-white tabular-nums">00</span>
+                    <span class="block text-[10px] uppercase tracking-wider text-gold-500 font-semibold mt-1">Mins</span>
+                  </div>
+                  <div class="bg-navy-900 border border-white/15 rounded px-2 py-3">
+                    <span id="cd-secs" class="block font-serif text-2xl sm:text-3xl font-bold text-gold-500 tabular-nums">00</span>
+                    <span class="block text-[10px] uppercase tracking-wider text-gray-300 font-semibold mt-1">Secs</span>
+                  </div>
+                </div>
+
+                <!-- Live / Concluded Fallback Message -->
+                <div id="countdown-status" class="hidden text-center py-4">
+                  <p class="font-serif text-base font-bold text-gold-500"></p>
+                  <p class="text-xs text-gray-200 mt-1"></p>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="mt-4 pt-3 border-t border-white/15">
+                  <div class="flex items-center justify-between text-[10px] text-gray-300 mb-1.5">
+                    <span>Dept. of ECE, UCEK (A)</span>
+                    <span class="font-semibold text-white">Dec 22–23, 2026</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-navy-900 rounded-full overflow-hidden">
+                    <div id="cd-progress" class="h-full bg-gold-500 rounded-full transition-all duration-700" style="width: 0%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 2 -->
+         <!-- Slide 2 -->
+          <div class="hero-slide hidden transition-opacity duration-500 p-6 sm:p-10 lg:p-12 flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div class="max-w-2xl z-10">
+              <span class="inline-block bg-gold-500 text-navy-900 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded mb-3">
+                Certified Hands-On Training
+              </span>
+              <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white leading-tight">
+                4 Specialized Technical Workshops
+              </h2>
+              <p class="text-gray-200 text-sm sm:text-base mt-3 leading-relaxed">
+                Gain practical laboratory exposure in RTL-to-GDSII VLSI Flow, RF Antenna Design (HFSS + MATLAB), PCB Designing and Technical Documentation.
+              </p>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <button type="button" onclick="navigateTo('workshops')" class="bg-gold-500 hover:bg-gold-600 text-navy-900 font-bold px-5 py-2.5 rounded text-sm transition shadow">
+                  Explore Workshops &amp; Syllabus
+                </button>
+              </div>
+            </div>
+
+            <!-- Workshop Showcase Image -->
+            <div class="w-full max-w-md lg:w-80 xl:w-96 shrink-0 z-10">
+              <div class="rounded-md overflow-hidden border-2 border-gold-500/70 bg-navy-800 shadow-lg">
+                <img
+                  src="images/workshop-banner.png"
+                  alt="ESPARX 2K26 Hands-On Technical Workshops"
+                  class="w-full h-48 sm:h-52 object-cover"
+                />
+              </div>
+            </div>
+          </div>
+
+      <!-- Slide 3 -->
+          <div class="hero-slide hidden transition-opacity duration-500 p-6 sm:p-10 lg:p-12 flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div class="max-w-2xl z-10">
+              <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white leading-tight">
+                National Technical Contests &amp; Project Expo
+              </h2>
+              <p class="text-gray-200 text-sm sm:text-base mt-3 leading-relaxed">
+                Participate in thrilling technical contests—present innovative ideas in paper &amp; poster presentations, showcase working prototypes, or compete in Technical Quiz!
+              </p>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <button type="button" onclick="navigateTo('contests')" class="bg-gold-500 hover:bg-gold-600 text-navy-900 font-bold px-5 py-2.5 rounded text-sm transition shadow">
+                  View All Contests
+                </button>
+              </div>
+            </div>
+
+            <!-- Contests Showcase Image -->
+            <div class="w-full max-w-md lg:w-80 xl:w-96 shrink-0 z-10">
+              <div class="rounded-md overflow-hidden border-2 border-gold-500/70 bg-navy-800 shadow-lg">
+                <img
+                  src="images/contests-banner.png"
+                  alt="ESPARX 2K26 National Technical Contests &amp; Project Expo"
+                  class="w-full h-48 sm:h-52 object-cover"
+                />
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Carousel Controls -->
+        <div class="bg-navy-900/90 border-t border-navy-800 px-6 py-2.5 flex items-center justify-between">
+          <div class="flex items-center gap-2" id="hero-dots">
+            <button type="button" onclick="goToSlide(0)" class="hero-dot w-6 h-2 rounded-full bg-gold-500 transition-all" aria-label="Slide 1"></button>
+            <button type="button" onclick="goToSlide(1)" class="hero-dot w-2 h-2 rounded-full bg-gray-500 transition-all" aria-label="Slide 2"></button>
+            <button type="button" onclick="goToSlide(2)" class="hero-dot w-2 h-2 rounded-full bg-gray-500 transition-all" aria-label="Slide 3"></button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="prevSlide()" class="px-2.5 py-1 text-xs bg-navy-800 hover:bg-navy-700 text-white rounded border border-navy-700 transition">&larr; Prev</button>
+            <button type="button" onclick="nextSlide()" class="px-2.5 py-1 text-xs bg-navy-800 hover:bg-navy-700 text-white rounded border border-navy-700 transition">Next &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+<!-- Quick Highlights Strip (Full Width - 4 Equal Columns) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white border border-gray-200 border-t-4 border-t-navy-800 rounded p-4 shadow-sm">
+          <p class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Symposium Dates</p>
+          <p class="font-serif font-bold text-navy-900 text-sm sm:text-base mt-1">December 22–23, 2026</p>
+        </div>
+        <div class="bg-white border border-gray-200 border-t-4 border-t-navy-800 rounded p-4 shadow-sm">
+          <p class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Venue</p>
+          <p class="font-serif font-bold text-navy-900 text-sm sm:text-base mt-1">ECE Dept., UCEK</p>
+        </div>
+        <div class="bg-white border border-gray-200 border-t-4 border-t-gold-500 rounded p-4 shadow-sm">
+          <p class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Workshops</p>
+          <p class="font-serif font-bold text-navy-900 text-sm sm:text-base mt-1">4 Hands-On Labs</p>
+        </div>
+        <div class="bg-white border border-gray-200 border-t-4 border-t-gold-500 rounded p-4 shadow-sm">
+          <p class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold">Technical Contests</p>
+          <p class="font-serif font-bold text-navy-900 text-sm sm:text-base mt-1">5 National Events</p>
+        </div>
+      </div>
+
+      <!-- Full-Width Welcome & Overview -->
+      <div class="bg-white border border-gray-200 rounded shadow-sm overflow-hidden">
+        <div class="bg-navy-50 border-b border-gray-200 px-5 py-3 flex items-center justify-between">
+          <h3 class="font-serif text-base sm:text-lg font-bold text-navy-900">Welcome to ESPARX 2K26</h3>
+          <span class="text-xs font-semibold text-navy-800 uppercase tracking-wider">Official Portal</span>
+        </div>
+        <div class="p-5 text-sm text-gray-700 leading-relaxed space-y-3">
+          <p>
+            <strong>ESPARX 2K26</strong> is the flagship National Level Technical Symposium hosted annually by the <strong>Department of Electronics &amp; Communication Engineering (ECE)</strong>, University College of Engineering Kakinada (Autonomous), JNTUK.
+          </p>
+          <p>
+            Established with a legacy of academic excellence dating back to 1946, UCEK Kakinada provides a premier platform for undergraduate and postgraduate engineering students nationwide to showcase technical research, participate in industry-led hands-on workshops, and compete in core electronics and computing challenges.
+          </p>
+        </div>
+      </div>
+
+      <!-- Full-Width Quick Gateway Cards (4 Columns on Desktop) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div onclick="navigateTo('workshops')" class="cursor-pointer bg-white border border-gray-200 hover:border-navy-800 rounded p-4 shadow-sm transition group flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-serif font-bold text-navy-900 group-hover:text-navy-700">Hands-On Workshops</h4>
+              <span class="text-xs font-semibold text-gold-600 bg-gold-100 px-2 py-0.5 rounded shrink-0">4 Labs</span>
+            </div>
+            <p class="text-xs text-gray-600 mt-2 leading-relaxed">RTL-to-GDSII VLSI Flow, RF Antenna Design (HFSS + MATLAB), PCB Designing, and Technical Documentation.</p>
+          </div>
+          <span class="inline-block text-xs font-semibold text-navy-800 mt-4 group-hover:underline">View Syllabus &amp; Fees &rarr;</span>
+        </div>
+
+        <div onclick="navigateTo('contests')" class="cursor-pointer bg-white border border-gray-200 hover:border-navy-800 rounded p-4 shadow-sm transition group flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-serif font-bold text-navy-900 group-hover:text-navy-700">Technical Contests</h4>
+              <span class="text-xs font-semibold text-gold-600 bg-gold-100 px-2 py-0.5 rounded shrink-0">5 Events</span>
+            </div>
+            <p class="text-xs text-gray-600 mt-2 leading-relaxed">Paper Presentation, Project Expo, Circuit Debugging, Poster Vista, and National ECE Quiz.</p>
+          </div>
+          <span class="inline-block text-xs font-semibold text-navy-800 mt-4 group-hover:underline">View Rules &amp; Prizes &rarr;</span>
+        </div>
+
+        <div onclick="navigateTo('details')" class="cursor-pointer bg-white border border-gray-200 hover:border-navy-800 rounded p-4 shadow-sm transition group flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-serif font-bold text-navy-900 group-hover:text-navy-700">Schedule &amp; Hospitality</h4>
+              <span class="text-xs font-semibold text-navy-800 bg-navy-50 px-2 py-0.5 rounded shrink-0">2 Days</span>
+            </div>
+            <p class="text-xs text-gray-600 mt-2 leading-relaxed">Day-wise timetable, UCEK hostel accommodation details, general rules, and travel routes to Kakinada.</p>
+          </div>
+          <span class="inline-block text-xs font-semibold text-navy-800 mt-4 group-hover:underline">Check Schedule &rarr;</span>
+        </div>
+
+        <div onclick="navigateTo('registration')" class="cursor-pointer bg-navy-50 border border-navy-800/30 hover:border-navy-800 rounded p-4 shadow-sm transition group flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-serif font-bold text-navy-900">Online Registration</h4>
+              <span class="text-xs font-bold text-navy-900 bg-gold-500 px-2 py-0.5 rounded shrink-0">Open</span>
+            </div>
+            <p class="text-xs text-gray-700 mt-2 leading-relaxed">Select events, pay via UPI QR, upload payment proof, and generate your Delegate Registration Slip.</p>
+          </div>
+          <span class="inline-block text-xs font-bold text-navy-900 mt-4 group-hover:underline">Proceed to Portal &rarr;</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: ABOUT                                                       -->
+    <!-- =================================================================== -->
+    <section id="view-about" class="app-view hidden space-y-6">
+      <div class="border-b-2 border-navy-800 pb-3">
+        <h2 class="font-serif text-2xl font-bold text-navy-900">About the Institution &amp; Symposium</h2>
+        <p class="text-sm text-gray-600 mt-1">Legacy of University College of Engineering Kakinada (Autonomous) &amp; Department of ECE</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white border border-gray-200 rounded p-5 shadow-sm">
+          <h3 class="font-serif text-lg font-bold text-navy-900 border-b border-gray-200 pb-2 mb-3">University College of Engineering Kakinada (A)</h3>
+          <p class="text-sm text-gray-700 leading-relaxed">
+            Originally established in 1946 as the College of Engineering Vizagapatnam and shifted to Kakinada, UCEK is one of the oldest and most prestigious engineering institutions in India. As a constituent autonomous college of Jawaharlal Nehru Technological University Kakinada (JNTUK) and accredited with <strong>NAAC 'A+' Grade</strong>, the college has produced generations of distinguished engineers, scientists, and industry leaders.
+          </p>
+        </div>
+
+        <div class="bg-white border border-gray-200 rounded p-5 shadow-sm">
+          <h3 class="font-serif text-lg font-bold text-navy-900 border-b border-gray-200 pb-2 mb-3">Department of Electronics &amp; Communication Engineering</h3>
+          <p class="text-sm text-gray-700 leading-relaxed">
+            The Department of ECE at UCEK (A) is renowned for its rigorous undergraduate (B.Tech), postgraduate (M.Tech in VLSI, Instrumentation &amp; Control, Computers &amp; Communication), and doctoral research programs. Equipped with advanced VLSI CAD, RF/Microwave, Embedded Systems, and Signal Processing laboratories, the department fosters innovation and industry-academia collaboration.
+          </p>
+        </div>
+      </div>
+
+      <!-- Vision & Mission -->
+      <div class="bg-navy-50 border border-navy-800/20 rounded p-5 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <h4 class="font-serif text-base font-bold text-navy-900 mb-2">Vision of ESPARX 2K26</h4>
+          <p class="text-sm text-gray-700 leading-relaxed">
+            To cultivate a national-level academic forum that bridges theoretical electronics engineering with next-generation semiconductor, AI, and communication technologies.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-serif text-base font-bold text-navy-900 mb-2">Mission of ESPARX 2K26</h4>
+          <ul class="text-sm text-gray-700 list-disc list-inside space-y-1">
+            <li>Deliver hands-on laboratory workshops led by practicing industry engineers.</li>
+            <li>Encourage peer-reviewed student research and working hardware prototypes.</li>
+            <li>Promote ethical engineering competition and inter-institutional collaboration.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- 1. PATRONS & FACULTY ORGANIZING COMMITTEE (WITH PORTRAITS)        -->
+      <!-- ================================================================= -->
+      <div class="bg-white border border-gray-200 rounded shadow-sm overflow-hidden">
+        <div class="bg-navy-800 text-white px-5 py-3.5 border-b-2 border-gold-500 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-serif text-base font-bold">Patrons &amp; Faculty Organizing Committee</h3>
+          <span class="text-[11px] uppercase tracking-wider text-gold-100 font-medium">JNTUK &bull; UCEK (Autonomous)</span>
+        </div>
+
+        <div class="p-6 space-y-8">
+          <!-- Tier 1: Institutional Leadership (3-Column Grid) -->
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-navy-800 text-center mb-5">
+              Institutional Leadership
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+              <!-- Chief Patron -->
+              <div class="bg-gradient-to-b from-navy-50/70 to-white border border-gray-200 border-t-4 border-t-navy-900 rounded-md p-5 text-center shadow-sm hover:shadow-md transition flex flex-col items-center">
+                <div class="w-28 h-28 rounded-full p-1 bg-white ring-2 ring-gold-500 shadow-sm mb-4">
+                  <img
+                    src="images/vc-prasad.jpg"
+                    alt="Prof. C. S. R. K. Prasad"
+                    class="w-full h-full rounded-full object-cover object-top"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div style="display: none;" class="w-full h-full rounded-full bg-navy-900 text-gold-500 items-center justify-center font-serif font-bold text-xl">
+                    CP
+                  </div>
+                </div>
+                <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-navy-900 text-gold-500 px-3 py-0.5 rounded-full mb-2">
+                  Chief Patron
+                </span>
+                <h4 class="font-serif text-base font-bold text-navy-900">Prof. C. S. R. K. Prasad</h4>
+                <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                  Hon'ble Vice-Chancellor<br />JNTUK Kakinada
+                </p>
+              </div>
+
+              <!-- Patron -->
+              <div class="bg-gradient-to-b from-navy-50/70 to-white border border-gray-200 border-t-4 border-t-navy-900 rounded-md p-5 text-center shadow-sm hover:shadow-md transition flex flex-col items-center">
+                <div class="w-28 h-28 rounded-full p-1 bg-white ring-2 ring-gold-500 shadow-sm mb-4">
+                  <img
+                    src="images/principal-padmaraju.jpg"
+                    alt="Sr. Prof. K. Padma Raju"
+                    class="w-full h-full rounded-full object-cover object-top"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div style="display: none;" class="w-full h-full rounded-full bg-navy-900 text-gold-500 items-center justify-center font-serif font-bold text-xl">
+                    PR
+                  </div>
+                </div>
+                <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-navy-900 text-gold-500 px-3 py-0.5 rounded-full mb-2">
+                  Patron
+                </span>
+                <h4 class="font-serif text-base font-bold text-navy-900">Sr. Prof. K. Padma Raju</h4>
+                <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                  Principal<br />University College of Engineering Kakinada (A)
+                </p>
+              </div>
+
+              <!-- Chairman -->
+              <div class="bg-gradient-to-b from-navy-50/70 to-white border border-gray-200 border-t-4 border-t-navy-900 rounded-md p-5 text-center shadow-sm hover:shadow-md transition flex flex-col items-center">
+                <div class="w-28 h-28 rounded-full p-1 bg-white ring-2 ring-gold-500 shadow-sm mb-4">
+                  <img
+                    src="images/hod-ratnakumari.jpeg"
+                    alt="Prof. U. V. Ratna Kumari"
+                    class="w-full h-full rounded-full object-cover object-top"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div style="display: none;" class="w-full h-full rounded-full bg-navy-900 text-gold-500 items-center justify-center font-serif font-bold text-xl">
+                    RK
+                  </div>
+                </div>
+                <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-navy-900 text-gold-500 px-3 py-0.5 rounded-full mb-2">
+                  Chairman
+                </span>
+                <h4 class="font-serif text-base font-bold text-navy-900">Prof. U. V. Ratna Kumari</h4>
+                <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                  Professor &amp; Head, Department of ECE<br />UCEK (Autonomous)
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Divider -->
+          <div class="border-t border-gray-200"></div>
+
+          <!-- Tier 2: Faculty Coordinator & Faculty Advisor (Centered 2-Column Grid) -->
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-navy-800 text-center mb-5">
+              Faculty Coordination Committee
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
+
+              <!-- Faculty Coordinator -->
+              <div class="bg-white border border-gray-200 border-t-4 border-t-gold-500 rounded-md p-5 shadow-sm hover:shadow-md transition flex flex-col sm:flex-row items-center sm:items-center gap-4 text-center sm:text-left">
+                <div class="w-24 h-24 rounded-full p-1 bg-white ring-2 ring-navy-800/30 shadow-sm shrink-0">
+                  <img
+                    src="images/faculty-ramadevi.jpeg"
+                    alt="Dr. K. Rama Devi"
+                    class="w-full h-full rounded-full object-cover object-top"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div style="display: none;" class="w-full h-full rounded-full bg-navy-800 text-white items-center justify-center font-serif font-bold text-lg">
+                    RD
+                  </div>
+                </div>
+                <div>
+                  <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-gold-100 text-navy-900 border border-gold-500/40 px-2.5 py-0.5 rounded-full mb-1.5">
+                    Faculty Coordinator
+                  </span>
+                  <h4 class="font-serif text-base font-bold text-navy-900">Dr. K. Rama Devi</h4>
+                  <p class="text-xs text-gray-600 mt-0.5 leading-relaxed">
+                    Associate Professor<br />Department of ECE, UCEK (A)
+                  </p>
+                </div>
+              </div>
+
+              <!-- Faculty Advisor -->
+              <div class="bg-white border border-gray-200 border-t-4 border-t-gold-500 rounded-md p-5 shadow-sm hover:shadow-md transition flex flex-col sm:flex-row items-center sm:items-center gap-4 text-center sm:text-left">
+                <div class="w-24 h-24 rounded-full p-1 bg-white ring-2 ring-navy-800/30 shadow-sm shrink-0">
+                  <img
+                    src="images/faculty-vinaykumar.jpg"
+                    alt="Dr. P. Vinay Kumar"
+                    class="w-full h-full rounded-full object-cover object-top"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div style="display: none;" class="w-full h-full rounded-full bg-navy-800 text-white items-center justify-center font-serif font-bold text-lg">
+                    VK
+                  </div>
+                </div>
+                <div>
+                  <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-gold-100 text-navy-900 border border-gold-500/40 px-2.5 py-0.5 rounded-full mb-1.5">
+                    Faculty Advisor
+                  </span>
+                  <h4 class="font-serif text-base font-bold text-navy-900">Dr. P. Vinay Kumar</h4>
+                  <p class="text-xs text-gray-600 mt-0.5 leading-relaxed">
+                    Associate Professor<br />Department of ECE, UCEK (A)
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- 2. STUDENT COORDINATORS (SEPARATE SECTION)                        -->
+      <!-- ================================================================= -->
+      <div class="bg-white border border-gray-200 rounded shadow-sm overflow-hidden">
+        <div class="bg-navy-50 border-b border-gray-200 px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-serif text-base font-bold text-navy-900">Student Coordinators — ESPARX 2K26</h3>
+          <span class="text-xs font-semibold text-navy-800">IV B.Tech, Department of ECE, UCEK (A)</span>
+        </div>
+
+        <div class="p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+          <div class="border border-gray-200 rounded-md p-4 bg-white hover:border-navy-800 transition flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-navy-900 text-gold-500 border border-gold-500 flex items-center justify-center font-serif font-bold text-xs shrink-0">
+              TK
+            </div>
+            <div class="min-w-0">
+              <h4 class="font-serif text-sm font-bold text-navy-900 truncate">V. Tharun Kumar</h4>
+              <p class="text-[11px] font-semibold text-gold-600">Student Coordinator</p>
+              <p class="text-[11px] text-gray-500">Mobile: +91 7093654420</p>
+            </div>
+          </div>
+
+          <div class="border border-gray-200 rounded-md p-4 bg-white hover:border-navy-800 transition flex items-center gap-3.5">
+            
+<div class="w-11 h-11 rounded-full bg-navy-900 text-gold-500 border border-gold-500 flex items-center justify-center font-serif font-bold text-xs shrink-0">
+              SS
+            </div>
+            <div class="min-w-0">
+              <h4 class="font-serif text-sm font-bold text-navy-900 truncate">P. Sai Saran</h4>
+              <p class="text-[11px] font-semibold text-gold-600">Student Coordinator</p>
+              <p class="text-[11px] text-gray-500">Mobile: +91 9391166750</p>
+            </div>
+          </div>
+
+          <div class="border border-gray-200 rounded-md p-4 bg-white hover:border-navy-800 transition flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-navy-900 text-gold-500 border border-gold-500 flex items-center justify-center font-serif font-bold text-xs shrink-0">
+              PC
+            </div>
+            <div class="min-w-0">
+              <h4 class="font-serif text-sm font-bold text-navy-900 truncate">Prapti Chatterjee</h4>
+              <p class="text-[11px] font-semibold text-gold-600">Student Coordinator</p>
+              <p class="text-[11px] text-gray-500">Mobile: +91 9392959359</p>
+            </div>
+          </div>
+
+          <div class="border border-gray-200 rounded-md p-4 bg-white hover:border-navy-800 transition flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-navy-900 text-gold-500 border border-gold-500 flex items-center justify-center font-serif font-bold text-xs shrink-0">
+              US
+            </div>
+            <div class="min-w-0">
+              <h4 class="font-serif text-sm font-bold text-navy-900 truncate">U. Sri Satya</h4>
+              <p class="text-[11px] font-semibold text-gold-600">Student Coordinator</p>
+              <p class="text-[11px] text-gray-500">Mobile: +91 8074072038</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: WORKSHOPS                                                   -->
+    <!-- =================================================================== -->
+    <section id="view-workshops" class="app-view hidden space-y-6">
+      <div class="border-b-2 border-navy-800 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-navy-900">Certified Hands-On Workshops</h2>
+          <p class="text-sm text-gray-600 mt-1">Two-day intensive laboratory sessions with industry resource persons &amp; official UCEK certification.</p>
+        </div>
+        <button type="button" onclick="navigateTo('registration')" class="bg-gold-500 hover:bg-gold-600 text-navy-900 font-bold px-4 py-2 rounded text-xs sm:text-sm transition self-start sm:self-auto">
+          Proceed to Registration &rarr;
+        </button>
+      </div>
+
+      <!-- Domain Filters -->
+      <div class="flex flex-wrap gap-2" id="workshop-filters">
+        <button type="button" onclick="filterWorkshops('All')" data-filter="All" class="ws-filter-btn px-3.5 py-1.5 rounded text-xs font-semibold bg-navy-800 text-white">All Domains</button>
+        <button type="button" onclick="filterWorkshops('VLSI')" data-filter="VLSI" class="ws-filter-btn px-3.5 py-1.5 rounded text-xs font-semibold bg-white border border-gray-300 text-gray-700 hover:bg-gray-100">Semiconductor & Chip Design</button>
+        <button type="button" onclick="filterWorkshops('Embedded & IoT')" data-filter="Embedded & IoT" class="ws-filter-btn px-3.5 py-1.5 rounded text-xs font-semibold bg-white border border-gray-300 text-gray-700 hover:bg-gray-100">Electronic Circuit Design</button>
+        <button type="button" onclick="filterWorkshops('Communications')" data-filter="Communications" class="ws-filter-btn px-3.5 py-1.5 rounded text-xs font-semibold bg-white border border-gray-300 text-gray-700 hover:bg-gray-100">RF & Wireless Communications</button>
+        <button type="button" onclick="filterWorkshops('AI & Robotics')" data-filter="AI & Robotics" class="ws-filter-btn px-3.5 py-1.5 rounded text-xs font-semibold bg-white border border-gray-300 text-gray-700 hover:bg-gray-100">Technical Documentation</button>
+      </div>
+
+      <div id="workshops-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: CONTESTS                                                    -->
+    <!-- =================================================================== -->
+    <section id="view-contests" class="app-view hidden space-y-6">
+      <div class="border-b-2 border-navy-800 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-navy-900">National Technical Contests</h2>
+        </div>
+        <button type="button" onclick="navigateTo('registration')" class="bg-gold-500 hover:bg-gold-600 text-navy-900 font-bold px-4 py-2 rounded text-xs sm:text-sm transition self-start sm:self-auto">
+          Proceed to Registration &rarr;
+        </button>
+      </div>
+
+      <!-- Category Filters -->
+      <div class="flex flex-wrap gap-2" id="contest-filters">
+        <button type="button" onclick="filterContests('All')" data-filter="All" class="ct-filter-btn px-3.5 py-1.5 rounded text-xs font-semibold bg-navy-800 text-white">All Contests</button>
+        <button type="button" onclick="filterContests('Flagship Events')" data-filter="Flagship Events" class="ct-filter-btn px-3.5 py-1.5 rounded text-xs font-semibold bg-white border border-gray-300 text-gray-700 hover:bg-gray-100">Flagship Events</button>
+        <button type="button" onclick="filterContests('Core ECE Technical')" data-filter="Core ECE Technical" class="ct-filter-btn px-3.5 py-1.5 rounded text-xs font-semibold bg-white border border-gray-300 text-gray-700 hover:bg-gray-100">Core ECE Technical</button>
+        <button type="button" onclick="filterContests('Coding & Hardware')" data-filter="Coding & Hardware" class="ct-filter-btn px-3.5 py-1.5 rounded text-xs font-semibold bg-white border border-gray-300 text-gray-700 hover:bg-gray-100">Coding &amp; Hardware</button>
+      </div>
+
+      <div id="contests-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 5: DETAILS & SCHEDULE                                          -->
+    <!-- =================================================================== -->
+    <section id="view-details" class="app-view hidden space-y-6">
+      <div class="border-b-2 border-navy-800 pb-3">
+        <h2 class="font-serif text-2xl font-bold text-navy-900">Symposium Details, Schedule &amp; Hospitality</h2>
+        <p class="text-sm text-gray-600 mt-1">Official program timetable, accommodation guidelines, rules, and campus directions.</p>
+      </div>
+
+      <!-- Sub-tabs -->
+      <div class="flex flex-wrap border-b border-gray-300 gap-1" id="details-tabs">
+        <button type="button" onclick="selectDetailTab('schedule')" data-dtab="schedule" class="detail-tab px-4 py-2.5 text-sm font-semibold rounded-t bg-navy-800 text-white">Program Schedule</button>
+        <button type="button" onclick="selectDetailTab('hospitality')" data-dtab="hospitality" class="detail-tab px-4 py-2.5 text-sm font-semibold rounded-t bg-white text-gray-700 border border-b-0 border-gray-200 hover:bg-gray-50">Hospitality &amp; Accommodation</button>
+       
+        <button type="button" onclick="selectDetailTab('reach')" data-dtab="reach" class="detail-tab px-4 py-2.5 text-sm font-semibold rounded-t bg-white text-gray-700 border border-b-0 border-gray-200 hover:bg-gray-50">How to Reach UCEK</button>
+      </div>
+
+      <!-- Sub-tab 1: Program Schedule -->
+      <div id="dtab-schedule" class="detail-panel space-y-6">
+        <div class="bg-white border border-gray-200 rounded shadow-sm overflow-hidden">
+          <div class="bg-navy-50 border-b border-gray-200 px-5 py-3">
+            <h3 class="font-serif text-base font-bold text-navy-900">Day 1 — Tuesday, December 22, 2026</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-gray-100 text-xs uppercase text-navy-900">
+                <tr>
+                  <th class="px-5 py-3 w-44">Time Slot</th>
+                  <th class="px-5 py-3">Activity / Event</th>
+                  <th class="px-5 py-3">Venue</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200">
+                <tr><td class="px-5 py-3 font-medium">08:30 AM – 09:00 AM</td><td class="px-5 py-3">Delegate Reporting &amp; Spot Verification</td><td class="px-5 py-3">ECE Block Ground Floor</td></tr>
+                <tr class="bg-gray-50"><td class="px-5 py-3 font-medium">09:00 AM – 10:00 AM</td><td class="px-5 py-3 font-semibold text-navy-900">Inaugural Ceremony &amp; Keynote Address</td><td class="px-5 py-3">Gallery Hall, ECE Dept.,</td></tr>
+                <tr><td class="px-5 py-3 font-medium">10:00 AM – 01:00 PM</td><td class="px-5 py-3">Workshops Session I (WS-01 to WS-04)</td><td class="px-5 py-3">Respective Venues</td></tr>
+                <tr class="bg-gray-50"><td class="px-5 py-3 font-medium">01:00 PM – 02:00 PM</td><td class="px-5 py-3">Lunch Break</td><td class="px-5 py-3">ECE Dept.,</td></tr>
+                <tr><td class="px-5 py-3 font-medium">02:00 PM – 04:30 PM</td><td class="px-5 py-3">Workshops Session II</td><td class="px-5 py-3">Respective Venues</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-white border border-gray-200 rounded shadow-sm overflow-hidden">
+          <div class="bg-navy-50 border-b border-gray-200 px-5 py-3">
+            <h3 class="font-serif text-base font-bold text-navy-900">Day 2 — Wednesday, December 23, 2026</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-gray-100 text-xs uppercase text-navy-900">
+                <tr>
+                  <th class="px-5 py-3 w-44">Time Slot</th>
+                  <th class="px-5 py-3">Activity / Event</th>
+                  <th class="px-5 py-3">Venue</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200">
+                <tr><td class="px-5 py-3 font-medium">09:00 AM – 01:00 PM</td><td class="px-5 py-3">Workshops Session III &amp; Technical Contests</td><td class="px-5 py-3">Respective Venues</td></tr>
+                <tr><td class="px-5 py-3 font-medium">01:00 PM – 02:00 PM</td><td class="px-5 py-3">Lunch Break</td><td class="px-5 py-3">ECE Dept.,</td></tr>
+                <tr class="bg-gray-50"><td class="px-5 py-3 font-medium">02:00 PM – 04:00 PM</td><td class="px-5 py-3">Workshops Session IV &amp; Technical Contests</td><td class="px-5 py-3">Respective Venues</td></tr>
+                <tr><td class="px-5 py-3 font-medium">04:00 PM – 05:00 PM</td><td class="px-5 py-3 font-semibold text-navy-900">Valedictory Function, Prize Distribution &amp; Certificate Issuance</td><td class="px-5 py-3">Gallery Hall, ECE Dept.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+     <!-- Sub-tab 2: Hospitality & Accommodation -->
+      <div id="dtab-hospitality" class="detail-panel hidden bg-white border border-gray-200 rounded p-6 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-serif text-lg font-bold text-navy-900">Hospitality &amp; Campus Hostel Accommodation</h3>
+          <span class="bg-gold-100 border border-gold-500/50 text-crimson-700 text-[11px] font-bold uppercase tracking-wide px-2.5 py-1 rounded">
+            Subject to Availability
+          </span>
+        </div>
+
+        <p class="text-sm text-gray-700 leading-relaxed">
+          Separate, secure on-campus hostel accommodation is arranged for outstation boys and girls inside the University College of Engineering Kakinada (A) campus. <strong>Accommodation is strictly subject to availability</strong> and will be allotted on a first-come, first-served basis. Lunch will be provided at the Department of ECE during both days of the symposium.
+        </p>
+
+        <!-- Key Hospitality Highlights -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+          <div class="bg-navy-50 border border-gray-200 rounded p-4">
+            <p class="text-xs font-bold uppercase text-navy-800">Hostel Accommodation</p>
+            <p class="font-serif text-base font-bold text-navy-900 mt-1">Subject to Availability</p>
+            <p class="text-xs text-gray-600 mt-1">Separate on-campus hostels for outstation boys and girls upon prior intimation.</p>
+          </div>
+          <div class="bg-navy-50 border border-gray-200 rounded p-4">
+            <p class="text-xs font-bold uppercase text-navy-800">Lunch Facilities</p>
+            <p class="font-serif text-base font-bold text-navy-900 mt-1">Provided at ECE Dept.</p>
+            <p class="text-xs text-gray-600 mt-1">Lunch will be provided at the Department of ECE during both days (December 22–23, 2026).</p>
+          </div>
+          <div class="bg-navy-50 border border-gray-200 rounded p-4">
+            <p class="text-xs font-bold uppercase text-navy-800">Check-In &amp; ID</p>
+            <p class="font-serif text-base font-bold text-navy-900 mt-1">Mandatory College ID</p>
+            <p class="text-xs text-gray-600 mt-1">Carry your valid College ID card and Provisional Delegate Slip to the ECE Hospitality Desk.</p>
+          </div>
+        </div>
+
+        <!-- Student Coordinators Contact Panel -->
+        <div class="border border-gray-200 rounded overflow-hidden">
+          <div class="bg-navy-800 text-white px-4 py-2.5 border-b-2 border-gold-500 flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-serif text-sm font-bold">For Further Details — Contact Student Coordinators</h4>
+            <button
+              type="button"
+              onclick="navigateTo('contact')"
+              class="bg-gold-500 hover:bg-gold-600 text-navy-900 text-[11px] font-bold px-3 py-1 rounded transition"
+            >
+              Open Contact Desk &rarr;
+            </button>
+          </div>
+
+          <div class="p-4 bg-gray-50/70 space-y-3">
+            <p class="text-xs text-gray-700">
+              For accommodation availability, check-in timings, or any hospitality-related queries, please contact our Student Coordinators below:
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Student Coordinator 1 -->
+              <div class="bg-white border border-gray-200 rounded p-3.5 flex items-start justify-between gap-3">
+                <div>
+                  <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-navy-50 text-navy-800 px-2 py-0.5 rounded mb-1">
+                    Boys Hospitality Desk
+                  </span>
+                  <p class="font-serif text-sm font-bold text-navy-900">V. Tharun Kumar</p>
+                  <p class="text-xs text-gray-600 mt-0.5">Student Coordinator, Dept. of ECE</p>
+                </div>
+                <a
+                  href="tel:+917093654420"
+                  class="text-xs font-semibold text-navy-800 hover:text-gold-600 whitespace-nowrap mt-1"
+                >
+                  +91 70936 54420
+                </a>
+              </div>
+
+              <!-- Student Coordinator 2 -->
+              <div class="bg-white border border-gray-200 rounded p-3.5 flex items-start justify-between gap-3">
+                <div>
+                  <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-navy-50 text-navy-800 px-2 py-0.5 rounded mb-1">
+                    Girls Hospitality Desk
+                  </span>
+                  <p class="font-serif text-sm font-bold text-navy-900">U. Sri Satya </p>
+                  <p class="text-xs text-gray-600 mt-0.5">Student Coordinator, Dept. of ECE</p>
+                </div>
+                <a
+                  href="tel:+918074072038"
+                  class="text-xs font-semibold text-navy-800 hover:text-gold-600 whitespace-nowrap mt-1"
+                >
+                  +91 80740 72038
+                </a>
+              </div>
+            </div>
+
+            <p class="text-[11px] text-gray-600 pt-1 border-t border-gray-200">
+              <strong>Official Email:</strong>
+              <a href="mailto:esparx2k26fest@gmail.com" class="text-navy-800 font-semibold hover:underline">esparx2k26fest@gmail.com</a>
+              &bull; Note: Hostel allotment is subject to seat availability and prior confirmation with the Student Coordinators.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-tab 4: How to Reach UCEK -->
+      <div id="dtab-reach" class="detail-panel hidden bg-white border border-gray-200 rounded p-6 shadow-sm space-y-5">
+        <h3 class="font-serif text-lg font-bold text-navy-900">How to Reach UCEK (Autonomous), Kakinada</h3>
+        <p class="text-sm text-gray-700">
+          <strong>Address:</strong> Department of Electronics &amp; Communication Engineering, University College of Engineering Kakinada (Autonomous), JNTUK Campus, Pithapuram Road, Kakinada – 533003, Andhra Pradesh.
+        </p>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border border-gray-200">
+            <thead class="bg-gray-100 text-xs uppercase text-navy-900">
+              <tr>
+                <th class="px-4 py-2.5">Transit Hub</th>
+                <th class="px-4 py-2.5">Code</th>
+                <th class="px-4 py-2.5">Approx. Distance</th>
+                <th class="px-4 py-2.5">Local Connectivity</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+              <tr><td class="px-4 py-2.5 font-medium">Kakinada Town Railway Station</td><td class="px-4 py-2.5">CCT</td><td class="px-4 py-2.5">3.2 km (~10 mins)</td><td class="px-4 py-2.5">Auto-rickshaws &amp; City Bus to JNTUK Main Gate</td></tr>
+              <tr class="bg-gray-50"><td class="px-4 py-2.5 font-medium">Kakinada Port Railway Station</td><td class="px-4 py-2.5">COA</td><td class="px-4 py-2.5">5.5 km (~15 mins)</td><td class="px-4 py-2.5">Auto-rickshaws &amp; Cabs via Main Road</td></tr>
+              <tr><td class="px-4 py-2.5 font-medium">Kakinada APSRTC Bus Complex</td><td class="px-4 py-2.5">RTC</td><td class="px-4 py-2.5">2.0 km (~6 mins)</td><td class="px-4 py-2.5">Direct Auto / Walking distance via Bhanugudi</td></tr>
+              <tr class="bg-gray-50"><td class="px-4 py-2.5 font-medium">Rajahmundry Airport</td><td class="px-4 py-2.5">RJA</td><td class="px-4 py-2.5">60 km (~1 hr 15 mins)</td><td class="px-4 py-2.5">Prepaid Taxi / APSRTC Express Buses</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Embedded Google Maps Location Panel -->
+        <div class="border border-gray-200 rounded overflow-hidden">
+          <div class="bg-navy-50 border-b border-gray-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-crimson-700 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1114.5 9 2.5 2.5 0 0112 11.5z"/>
+              </svg>
+              <h4 class="font-serif text-sm font-bold text-navy-900">Google Maps Location — ECE Block, UCEK (JNTUK)</h4>
+            </div>
+            <div class="flex items-center gap-2">
+              <a
+                href="https://maps.app.goo.gl/tUMbsXAhsxr67Vct8"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3 py-1.5 text-xs font-semibold text-navy-900 bg-white border border-navy-800 rounded hover:bg-navy-50 transition"
+              >
+                Open in Google Maps &nearr;
+              </a>
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=ECE+Block%2C+X6HR%2B4QQ%2C+Jawaharlal+Nehru+Technological+University%2C+Ramanayyapeta%2C+Andhra+Pradesh+533003"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3 py-1.5 text-xs font-bold text-navy-900 bg-gold-500 hover:bg-gold-600 rounded transition"
+              >
+                Get Directions
+              </a>
+            </div>
+          </div>
+
+          <div class="w-full h-80 sm:h-96 bg-gray-100">
+            <iframe
+              title="Google Map — ECE Block, UCEK (Autonomous), JNTUK Kakinada"
+              src="https://maps.google.com/maps?q=ECE%20Block%2C%20X6HR%2B4QQ%2C%20Jawaharlal%20Nehru%20Technological%20University%2C%20Ramanayyapeta%2C%20Andhra%20Pradesh%20533003&t=&z=17&ie=UTF8&iwloc=&output=embed"
+              class="w-full h-full border-0"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 6: REGISTRATION PORTAL (WITH QR PAYMENT + PROOF UPLOAD)        -->
+    <!-- =================================================================== -->
+    <section id="view-registration" class="app-view hidden space-y-6">
+      <div class="border-b-2 border-navy-800 pb-3">
+        <h2 class="font-serif text-2xl font-bold text-navy-900">Official Online Registration Portal</h2>
+        <p class="text-sm text-gray-600 mt-1">Select your events, complete UPI payment via the QR code, upload your receipt &amp; 12-digit UTR, and generate your Provisional Delegate Slip.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left: Institutional Registration Form (7 cols) -->
+        <form id="registration-form" onsubmit="handleRegistrationSubmit(event)" class="lg:col-span-7 bg-white border border-gray-200 rounded shadow-sm p-6 space-y-5" novalidate>
+          <h3 class="font-serif text-base font-bold text-navy-900 border-b border-gray-200 pb-2">1. Participant Academic Details</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="reg-name" class="block text-xs font-semibold text-gray-700 mb-1">Full Name (as on Certificate) <span class="text-crimson-700">*</span></label>
+              <input type="text" id="reg-name" required placeholder="e.g., Guda Yaswanth Reddy" class="w-full px-3 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:border-navy-800" />
+            </div>
+            <div>
+              <label for="reg-gender" class="block text-xs font-semibold text-gray-700 mb-1">Gender <span class="text-crimson-700">*</span></label>
+              <select id="reg-gender" required class="w-full px-3 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:border-navy-800 bg-white">
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="reg-email" class="block text-xs font-semibold text-gray-700 mb-1">Official / Personal Email <span class="text-crimson-700">*</span></label>
+              <input type="email" id="reg-email" required placeholder="student@college.edu.in" class="w-full px-3 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:border-navy-800" />
+            </div>
+            <div>
+              <label for="reg-phone" class="block text-xs font-semibold text-gray-700 mb-1">WhatsApp / Mobile Number (10 digits) <span class="text-crimson-700">*</span></label>
+              <input type="tel" id="reg-phone" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric" placeholder="1234567890" class="w-full px-3 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:border-navy-800" />
+            </div>
+          </div>
+
+          <div>
+            <label for="reg-college" class="block text-xs font-semibold text-gray-700 mb-1">Institution / College Name <span class="text-crimson-700">*</span></label>
+            <input type="text" id="reg-college" required placeholder="e.g., University College of Engineering Kakinada (A)" class="w-full px-3 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:border-navy-800" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="reg-roll" class="block text-xs font-semibold text-gray-700 mb-1">Roll Number / ID <span class="text-crimson-700">*</span></label>
+              <input type="text" id="reg-roll" required placeholder="23021A0419" class="w-full px-3 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:border-navy-800" />
+            </div>
+            <div>
+              <label for="reg-dept" class="block text-xs font-semibold text-gray-700 mb-1">Department <span class="text-crimson-700">*</span></label>
+              <select id="reg-dept" required class="w-full px-3 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:border-navy-800 bg-white">
+                <option value="ECE">ECE</option>
+                <option value="EEE">EEE</option>
+                <option value="CSE / IT">CSE / IT</option>
+                <option value="EIE">EIE</option>
+                <option value="Mechanical / Robotics">Mechanical / Robotics</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="reg-year" class="block text-xs font-semibold text-gray-700 mb-1">Year of Study <span class="text-crimson-700">*</span></label>
+              <select id="reg-year" required class="w-full px-3 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:border-navy-800 bg-white">
+                <option value="I Year">I Year</option>
+                <option value="II Year">II Year</option>
+                <option value="III Year" selected>III Year</option>
+                <option value="IV Year">IV Year</option>
+                <option value="M.Tech / PG">M.Tech / PG</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="reg-team" class="block text-xs font-semibold text-gray-700 mb-1">Team Members (Optional — for Team Contests)</label>
+            <input type="text" id="reg-team" placeholder="Names &amp; Roll Numbers separated by commas" class="w-full px-3 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:border-navy-800" />
+          </div>
+
+          <!-- Section 2: Event Selection (Synced with Cart) -->
+          <div class="pt-2">
+            <h3 class="font-serif text-base font-bold text-navy-900 border-b border-gray-200 pb-2 mb-3">2. Select Workshops &amp; Contests</h3>
+            <div class="space-y-4">
+              <div>
+                <p class="text-xs font-bold uppercase text-navy-800 mb-2">Hands-On Workshops</p>
+                <div id="reg-workshops-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase text-navy-800 mb-2">Technical Contests</p>
+                <div id="reg-contests-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3: Accommodation -->
+          <div class="pt-2">
+            <h3 class="font-serif text-base font-bold text-navy-900 border-b border-gray-200 pb-2 mb-3">3. Outstation Accommodation</h3>
+            <label class="flex items-start gap-3 p-3 bg-navy-50 border border-gray-200 rounded cursor-pointer">
+              <input type="checkbox" id="reg-accom" onchange="updateFeeSummary()" class="mt-1 w-4 h-4 accent-navy-800" />
+              <div class="text-xs sm:text-sm">
+                <span class="font-semibold text-navy-900">Do you require on-campus accommodation?</span>
+                <p class="text-xs text-gray-600 mt-0.5">The payment details should be communicated with the appropriate coordinators.</p>
+              </div>
+            </label>
+          </div>
+
+          <!-- Section 4: Payment Verification Details -->
+          <div class="pt-2 space-y-4">
+            <h3 class="font-serif text-base font-bold text-navy-900 border-b border-gray-200 pb-2">4. Payment Verification Details</h3>
+            <div class="bg-gold-100/70 border border-gold-500/40 rounded px-3.5 py-2.5 text-xs text-navy-900">
+              Pay the exact total (<strong id="inline-payable-amt">₹0</strong>) using the <strong>Scan &amp; Pay UPI QR Box</strong> on this page, then enter your 12-digit UTR and attach the payment receipt below.
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="reg-utr" class="block text-xs font-semibold text-gray-700 mb-1">12-Digit UTR / UPI Ref No. <span class="text-crimson-700">*</span></label>
+                <input
+                  type="text"
+                  id="reg-utr"
+                  required
+                  maxlength="12"
+                  inputmode="numeric"
+                  placeholder="e.g., 433712345678"
+                  oninput="this.value = this.value.replace(/\D/g, '').slice(0, 12)"
+                  class="w-full px-3 py-2 text-sm font-mono tracking-wider border border-gray-300 rounded focus:outline-none focus:border-navy-800"
+                />
+                <p class="text-[11px] text-gray-500 mt-1">GPay: <em>UPI transaction ID</em> &bull; PhonePe: <em>UTR</em> &bull; Paytm: <em>UPI Ref No.</em></p>
+              </div>
+
+              <div>
+                <label for="reg-payer" class="block text-xs font-semibold text-gray-700 mb-1">UPI Account Holder Name (if paid by Parent / Friend)</label>
+                <input
+                  type="text"
+                  id="reg-payer"
+                  placeholder="Leave blank if paid from your own account"
+                  class="w-full px-3 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:border-navy-800"
+                />
+                <p class="text-[11px] text-gray-500 mt-1">Helps our finance team match your bank statement entry.</p>
+              </div>
+            </div>
+
+            <div>
+              <label for="reg-proof" class="block text-xs font-semibold text-gray-700 mb-1">Attach Payment Screenshot / Receipt (JPG, PNG, or PDF) <span class="text-crimson-700">*</span></label>
+              <input
+                type="file"
+                id="reg-proof"
+                required
+                accept="image/jpeg,image/png,application/pdf"
+                onchange="handleProofFileChange(event)"
+                class="w-full text-xs text-gray-700 border border-gray-300 rounded p-2 bg-gray-50 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-navy-800 file:text-white hover:file:bg-navy-900 cursor-pointer"
+              />
+              <p id="proof-status" class="text-[11px] text-gray-500 mt-1">Accepted: JPG, PNG (auto-compressed) or PDF (max 2 MB).</p>
+            </div>
+          </div>
+
+          <!-- Form Error Message Box -->
+          <div id="reg-error" class="hidden bg-red-50 border border-crimson-700 text-crimson-700 text-xs font-medium px-4 py-3 rounded"></div>
+
+          <button type="submit" id="reg-submit-btn" class="w-full bg-navy-800 hover:bg-navy-900 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold py-3 rounded text-sm transition shadow flex items-center justify-center gap-2">
+            <span id="reg-submit-label">Submit Registration &amp; Generate Provisional Slip</span>
+          </button>
+        </form>
+
+        <!-- Right: Live Fee Summary + Scan & Pay QR Box (5 cols) -->
+        <aside class="lg:col-span-5 space-y-5 lg:sticky lg:top-16">
+          <!-- Official Fee Breakdown -->
+          <div class="bg-white border border-gray-200 rounded shadow-sm overflow-hidden">
+            <div class="bg-navy-900 text-white px-5 py-3 border-b-2 border-gold-500">
+              <h3 class="font-serif text-sm font-bold uppercase tracking-wide">Official Fee Summary</h3>
+            </div>
+            <div class="p-5 space-y-3">
+              <div id="fee-items-list" class="space-y-2 text-sm">
+                <p class="text-xs text-gray-500 italic">No workshops or contests selected yet.</p>
+              </div>
+              <div class="border-t border-gray-200 pt-3 flex items-center justify-between text-base font-bold text-navy-900">
+                <span>Total Payable Amount</span>
+                <span id="fee-total" class="font-serif text-xl text-navy-900">₹0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scan & Pay UPI QR Card (Desktop + Mobile Friendly) -->
+          <div class="bg-white border border-gray-200 rounded shadow-sm overflow-hidden">
+            <div class="bg-navy-800 text-white px-5 py-3 flex items-center justify-between">
+              <h3 class="font-serif text-sm font-bold">Scan &amp; Pay (Official UPI QR)</h3>
+              <span id="qr-amount-badge" class="bg-gold-500 text-navy-900 text-xs font-bold px-2.5 py-0.5 rounded">₹0</span>
+            </div>
+
+            <div class="p-5 space-y-4 text-center">
+              <p class="text-xs text-gray-600">
+                Scan using <strong>GPay, PhonePe, Paytm, or BHIM</strong>. Paying on mobile? Tap <strong>Download QR</strong> and import it from your gallery inside your UPI app.
+              </p>
+
+              <!-- QR Image Container -->
+              <div class="inline-flex flex-col items-center justify-center bg-gray-50 border-2 border-dashed border-gray-300 rounded-md p-3">
+                <img
+                  id="payment-qr-img"
+                  src="qr-payment.jpeg"
+                  alt="ESPARX 2K26 Official Payment QR Code"
+                  class="w-48 h-48 object-contain"
+                  onerror="this.classList.add('hidden'); document.getElementById('qr-missing-fallback').classList.remove('hidden');"
+                />
+                <div id="qr-missing-fallback" class="hidden w-48 h-48 flex flex-col items-center justify-center text-xs text-gray-500 p-3">
+                  <span class="font-bold text-navy-900 mb-1">QR Image Missing</span>
+                  <span>Place <code>qr-payment.jpeg</code> in this folder to display the UPI QR code.</span>
+                </div>
+              </div>
+
+              <!-- Account Name & Copyable UPI ID -->
+              <div class="bg-navy-50 border border-gray-200 rounded p-3 text-left text-xs space-y-2">
+                <div>
+                  <span class="text-gray-500 block text-[11px]">Account Holder Name</span>
+                  <strong id="display-upi-name" class="text-navy-900">PAPPU SAI SARAN</strong>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-1 border-t border-gray-200">
+                  <div>
+                    <span class="text-gray-500 block text-[11px]">Official UPI ID</span>
+                    <code id="display-upi-id" class="font-mono font-bold text-navy-900 text-xs">9391166750-2@ybl</code>
+                  </div>
+                  <button type="button" id="copy-upi-btn" onclick="copyUpiId()" class="px-2.5 py-1.5 bg-navy-800 hover:bg-navy-900 text-white text-[11px] font-semibold rounded transition shrink-0">
+                    Copy UPI ID
+                  </button>
+                </div>
+              </div>
+
+              <!-- Mobile Download QR Button -->
+              <a
+                id="download-qr-btn"
+                href="qr-payment.jpeg"
+                download="ESPARX-2K26-Payment-QR.png"
+                class="w-full inline-flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-600 text-navy-900 font-bold py-2 px-4 rounded text-xs transition shadow-sm"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span>Download QR Code (For Mobile UPI Apps)</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Concise Step Guide -->
+          <div class="bg-gold-100/60 border border-gold-500/40 rounded p-4 text-xs text-gray-800 space-y-1.5">
+            <h4 class="font-serif text-sm font-bold text-navy-900">Registration &amp; Verification Steps</h4>
+            <p>1. Select your Workshops, Contests &amp; optional Hostel Accommodation.</p>
+            <p>2. Pay the exact total via the UPI QR code or UPI ID above.</p>
+            <p>3. Enter the <strong>12-digit UTR</strong>, attach your payment receipt, and submit to receive your Provisional Delegate Slip.</p>
+            <p>4. Our Finance Desk will verify your UTR against bank records before final confirmation.</p>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 7: CONTACT                                                     -->
+    <!-- =================================================================== -->
+    <section id="view-contact" class="app-view hidden space-y-6">
+      <div class="border-b-2 border-navy-800 pb-3">
+        <h2 class="font-serif text-2xl font-bold text-navy-900">Contact &amp; Student Coordinators Directory</h2>
+        <p class="text-sm text-gray-600 mt-1">Reach out to the Student Coordinators of ESPARX 2K26, Department of ECE, UCEK (Autonomous).</p>
+      </div>
+
+      <!-- 1. FEST COORDINATORS (4) -->
+      <div class="bg-white border border-gray-200 rounded shadow-sm overflow-hidden">
+        <div class="bg-navy-900 text-white px-5 py-3 border-b-2 border-gold-500 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-serif text-base font-bold">Fest Student Coordinators</h3>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-gold-100">General &amp; Overall Coordination</span>
+        </div>
+        <div class="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="border border-gray-200 border-t-4 border-t-navy-800 rounded p-4 bg-gray-50/50 space-y-1.5">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-navy-900 text-gold-500 px-2 py-0.5 rounded">Fest Coordinator</span>
+            <h4 class="font-serif text-sm font-bold text-navy-900">V. Tharun Kumar</h4>
+            <p class="text-xs text-gray-500">IV B.Tech, Dept. of ECE</p>
+            <a href="tel:+917093654420" class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-800 hover:text-gold-600 pt-1">
+              <span>&#9742;</span><span>+91 70936 54420</span>
+            </a>
+          </div>
+
+          <div class="border border-gray-200 border-t-4 border-t-navy-800 rounded p-4 bg-gray-50/50 space-y-1.5">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-navy-900 text-gold-500 px-2 py-0.5 rounded">Fest Coordinator</span>
+            <h4 class="font-serif text-sm font-bold text-navy-900">P. Sai Saran</h4>
+            <p class="text-xs text-gray-500">IV B.Tech, Dept. of ECE</p>
+            <a href="tel:+919391166750" class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-800 hover:text-gold-600 pt-1">
+              <span>&#9742;</span><span>+91 93911 66750</span>
+            </a>
+          </div>
+
+          <div class="border border-gray-200 border-t-4 border-t-navy-800 rounded p-4 bg-gray-50/50 space-y-1.5">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-navy-900 text-gold-500 px-2 py-0.5 rounded">Fest Coordinator</span>
+            <h4 class="font-serif text-sm font-bold text-navy-900">Prapti Chatterjee</h4>
+            <p class="text-xs text-gray-500">IV B.Tech, Dept. of ECE</p>
+            <a href="tel:+919392959359" class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-800 hover:text-gold-600 pt-1">
+              <span>&#9742;</span><span>+91 93929 59359</span>
+            </a>
+          </div>
+
+          <div class="border border-gray-200 border-t-4 border-t-navy-800 rounded p-4 bg-gray-50/50 space-y-1.5">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-navy-900 text-gold-500 px-2 py-0.5 rounded">Fest Coordinator</span>
+            <h4 class="font-serif text-sm font-bold text-navy-900">U. Sri Satya</h4>
+            <p class="text-xs text-gray-500">IV B.Tech, Dept. of ECE</p>
+            <a href="tel:+918074072038" class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-800 hover:text-gold-600 pt-1">
+              <span>&#9742;</span><span>+91 80740 72038</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. WORKSHOP COORDINATORS (4) -->
+      <div class="bg-white border border-gray-200 rounded shadow-sm overflow-hidden">
+        <div class="bg-navy-800 text-white px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-serif text-base font-bold">Workshop Student Coordinators</h3>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-200">4 Hands-On Workshops</span>
+        </div>
+        <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="border border-gray-200 border-l-4 border-l-gold-500 rounded p-4 bg-white flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-block text-[10px] font-bold bg-navy-50 text-navy-800 px-2 py-0.5 rounded mb-1">WS-01 &bull; VLSI Design</span>
+              <h4 class="font-serif text-sm font-bold text-navy-900">A. Vishnu Vikas Reddy</h4>
+              <p class="text-xs text-gray-500 mt-0.5">Student Coordinator, Dept. of ECE</p>
+            </div>
+            <a href="tel:+918328127824" class="text-xs font-semibold text-navy-800 hover:text-gold-600 whitespace-nowrap mt-1">
+              +91 83281 27824
+            </a>
+          </div>
+
+          <div class="border border-gray-200 border-l-4 border-l-gold-500 rounded p-4 bg-white flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-block text-[10px] font-bold bg-navy-50 text-navy-800 px-2 py-0.5 rounded mb-1">WS-02 &bull; PCB Designing</span>
+              <h4 class="font-serif text-sm font-bold text-navy-900">A. Bhargav Naidu</h4>
+              <p class="text-xs text-gray-500 mt-0.5">Student Coordinator, Dept. of ECE</p>
+            </div>
+            <a href="tel:+919502871878" class="text-xs font-semibold text-navy-800 hover:text-gold-600 whitespace-nowrap mt-1">
+              +91 95028 71878
+            </a>
+          </div>
+
+          <div class="border border-gray-200 border-l-4 border-l-gold-500 rounded p-4 bg-white flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-block text-[10px] font-bold bg-navy-50 text-navy-800 px-2 py-0.5 rounded mb-1">WS-03 &bull; Antenna Design &amp; Analysis</span>
+              <h4 class="font-serif text-sm font-bold text-navy-900">Sk. Abdul Kalam</h4>
+              <p class="text-xs text-gray-500 mt-0.5">Student Coordinator, Dept. of ECE</p>
+            </div>
+            <a href="tel:+917893818094" class="text-xs font-semibold text-navy-800 hover:text-gold-600 whitespace-nowrap mt-1">
+              +91 78938 18094
+            </a>
+          </div>
+
+          <div class="border border-gray-200 border-l-4 border-l-gold-500 rounded p-4 bg-white flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-block text-[10px] font-bold bg-navy-50 text-navy-800 px-2 py-0.5 rounded mb-1">WS-04 &bull; Documentation using LaTeX</span>
+              <h4 class="font-serif text-sm font-bold text-navy-900">L. Surya Meghan</h4>
+              <p class="text-xs text-gray-500 mt-0.5">Student Coordinator, Dept. of ECE</p>
+            </div>
+            <a href="tel:+918639453374" class="text-xs font-semibold text-navy-800 hover:text-gold-600 whitespace-nowrap mt-1">
+              +91 86394 53374
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. CONTEST COORDINATORS (6) -->
+      <div class="bg-white border border-gray-200 rounded shadow-sm overflow-hidden">
+        <div class="bg-navy-800 text-white px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-serif text-base font-bold">Contest Student Coordinators</h3>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-200">5 Technical Contests</span>
+        </div>
+        <div class="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="border border-gray-200 border-l-4 border-l-navy-800 rounded p-4 bg-white space-y-1.5">
+            <span class="inline-block text-[10px] font-bold bg-gold-100 text-navy-900 px-2 py-0.5 rounded">CT-01 &bull; Paper Presentation</span>
+            <h4 class="font-serif text-sm font-bold text-navy-900">Guda Yaswanth Reddy</h4>
+            <a href="tel:+917093427311" class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-800 hover:text-gold-600">
+              <span>&#9742;</span><span>+91 70934 27311</span>
+            </a>
+          </div>
+
+          <div class="border border-gray-200 border-l-4 border-l-navy-800 rounded p-4 bg-white space-y-1.5">
+            <span class="inline-block text-[10px] font-bold bg-gold-100 text-navy-900 px-2 py-0.5 rounded">CT-02 &bull; Project Expo</span>
+            <h4 class="font-serif text-sm font-bold text-navy-900">M. Harshith</h4>
+            <a href="tel:+918985958573" class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-800 hover:text-gold-600">
+              <span>&#9742;</span><span>+91 89859 58573</span>
+            </a>
+          </div>
+
+          <div class="border border-gray-200 border-l-4 border-l-navy-800 rounded p-4 bg-white space-y-1.5">
+            <span class="inline-block text-[10px] font-bold bg-gold-100 text-navy-900 px-2 py-0.5 rounded">CT-03 &bull; Poster Presentation</span>
+            <h4 class="font-serif text-sm font-bold text-navy-900">T. Surya</h4>
+            <a href="tel:+917989288028" class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-800 hover:text-gold-600">
+              <span>&#9742;</span><span>+91 79892 88028</span>
+            </a>
+          </div>
+
+          <div class="border border-gray-200 border-l-4 border-l-navy-800 rounded p-4 bg-white space-y-1.5">
+            <span class="inline-block text-[10px] font-bold bg-gold-100 text-navy-900 px-2 py-0.5 rounded">CT-04 &bull; ESPARX Technical Quiz</span>
+            <h4 class="font-serif text-sm font-bold text-navy-900">Gudivada Vijaya Deva Roy</h4>
+            <a href="tel:+917013592388" class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-800 hover:text-gold-600">
+              <span>&#9742;</span><span>+91 70135 92388</span>
+            </a>
+          </div>
+
+          <div class="border border-gray-200 border-l-4 border-l-navy-800 rounded p-4 bg-white space-y-1.5">
+            <span class="inline-block text-[10px] font-bold bg-gold-100 text-navy-900 px-2 py-0.5 rounded">CT-05 &bull; Hackathon</span>
+            <h4 class="font-serif text-sm font-bold text-navy-900">V. Yuvaraju Naik</h4>
+            <a href="tel:+919491424615" class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-800 hover:text-gold-600">
+              <span>&#9742;</span><span>+91 94914 24615</span>
+            </a>
+          </div>
+
+                  </div>
+      </div>
+
+          </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 8. OFFICIAL INSTITUTIONAL FOOTER (#0b2241)                            -->
+  <!-- ===================================================================== -->
+  <!-- ===================================================================== -->
+  <!-- 8. OFFICIAL INSTITUTIONAL FOOTER (#0b2241)                            -->
+  <!-- ===================================================================== -->
+  <footer class="bg-navy-900 text-gray-300 border-t-4 border-gold-500 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-xs">
+      <!-- Col 1: Emblem, Address & Official Social Channels -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-navy-800 border border-gold-500 flex items-center justify-center font-serif font-bold text-gold-500 text-xs">UCEK</div>
+          <div>
+            <p class="font-serif font-bold text-white text-sm">ESPARX 2K26</p>
+            <p class="text-[11px] text-gray-400">Dept. of ECE, UCEK (A)</p>
+          </div>
+        </div>
+        <p class="leading-relaxed text-gray-400">
+          University College of Engineering Kakinada (Autonomous), JNTUK, Kakinada – 533003, Andhra Pradesh.
+        </p>
+
+        <!-- Official Social Media Links -->
+        <div class="pt-2">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-gold-500 mb-2">Official Updates &amp; Channels</p>
+          <div class="flex flex-wrap gap-2">
+            <!-- Instagram -->
+            <a
+              href="https://www.instagram.com/esparx2k26_reloaded?avpt=ZDlpenU0YjBoNXF0"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="ESPARX 2K26 on Instagram"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-navy-800 border border-navy-700 text-gray-200 hover:border-gold-500 hover:text-gold-500 transition"
+            >
+              <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+              <span>Instagram</span>
+            </a>
+
+            <!-- WhatsApp Channel -->
+            <a
+              href="https://whatsapp.com/channel/0029VbEfiT49mrGY5YF8vI3b"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="ESPARX 2K26 WhatsApp Channel"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-navy-800 border border-navy-700 text-gray-200 hover:border-gold-500 hover:text-gold-500 transition"
+            >
+              <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.031 2C6.506 2 2.01 6.494 2.01 12.02c0 1.766.462 3.49 1.339 5.01L2 22l5.106-1.339a9.975 9.975 0 004.925 1.298h.004c5.524 0 10.02-4.496 10.02-10.02C22.055 6.415 17.556 2 12.031 2zm5.838 14.234c-.246.693-1.445 1.324-1.994 1.404-.51.076-1.158.108-1.87-.118-.434-.138-.99-.322-1.703-.63-2.996-1.294-4.952-4.316-5.101-4.514-.148-.198-1.217-1.618-1.217-3.087 0-1.47.768-2.192 1.041-2.49.273-.298.596-.373.794-.373.199 0 .397.002.571.01.183.009.429-.07.671.512.248.596.844 2.062.919 2.211.074.149.124.323.025.521-.1.199-.149.323-.298.497-.149.174-.313.389-.447.522-.149.149-.304.31-.131.608.174.298.771 1.273 1.656 2.062 1.138 1.015 2.098 1.33 2.396 1.479.298.149.472.124.646-.074.174-.199.745-.869.944-1.167.199-.298.397-.248.671-.149.273.1 1.739.82 2.037.969.298.149.497.224.571.348.075.124.075.72-.171 1.413z"/>
+              </svg>
+              <span>WhatsApp</span>
+            </a>
+
+            <!-- YouTube -->
+            <a
+              href="https://youtube.com/@esparx2k26?si=N7Fzqls45Xd_-ec9"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="ESPARX 2K26 on YouTube"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-navy-800 border border-navy-700 text-gray-200 hover:border-gold-500 hover:text-gold-500 transition"
+            >
+              <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+              <span>YouTube</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Col 2: Quick Links -->
+      <div>
+        <h4 class="font-serif font-bold text-white text-sm mb-3 border-b border-navy-800 pb-1.5">Quick Links</h4>
+        <ul class="space-y-2">
+          <li><button type="button" onclick="navigateTo('home')" class="hover:text-gold-500 transition">Home</button></li>
+          <li><button type="button" onclick="navigateTo('about')" class="hover:text-gold-500 transition">About UCEK &amp; ECE</button></li>
+          <li><button type="button" onclick="navigateTo('workshops')" class="hover:text-gold-500 transition">Certified Workshops</button></li>
+          <li><button type="button" onclick="navigateTo('contests')" class="hover:text-gold-500 transition">Technical Contests</button></li>
+          <li><button type="button" onclick="navigateTo('registration')" class="hover:text-gold-500 transition">Online Registration</button></li>
+        </ul>
+      </div>
+
+      
+
+      <!-- Col 4: Institutional Links -->
+      <div>
+        <h4 class="font-serif font-bold text-white text-sm mb-3 border-b border-navy-800 pb-1.5">Important Portals</h4>
+        <ul class="space-y-2">
+          <li><a href="https://www.jntuk.edu.in" target="_blank" rel="noopener noreferrer" class="hover:text-gold-500 transition">JNTUK University Portal &nearr;</a></li>
+          <li><a href="https://www.jntucek.ac.in" target="_blank" rel="noopener noreferrer" class="hover:text-gold-500 transition">UCEK (Autonomous) Official Site &nearr;</a></li>
+          <li><button type="button" onclick="navigateTo('contact')" class="hover:text-gold-500 transition">Department of ECE Helpdesk</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bg-[#07162b] border-t border-navy-800 py-3.5 px-4 text-center text-[11px] text-gray-400">
+      &copy; 2026 ESPARX 2K26 | Department of Electronics &amp; Communication Engineering, University College of Engineering Kakinada (A), JNTUK. All Rights Reserved.
+    </div>
+  </footer>
+<!-- ===================================================================== -->
+  <!-- 9. REUSABLE MODAL (SYLLABUS, RULES, CIRCULARS & DELEGATE SLIP)        -->
+  <!-- ===================================================================== -->
+  <div id="app-modal" class="hidden fixed inset-0 z-50 bg-navy-900/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-md shadow-2xl border border-gray-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="no-print bg-navy-900 text-white px-5 py-3.5 border-b-2 border-gold-500 flex items-center justify-between gap-3">
+        <h3 id="modal-title" class="font-serif text-base font-bold truncate">Official Notice</h3>
+        <button type="button" onclick="closeModal()" class="text-gray-300 hover:text-gold-500 text-xl leading-none font-bold px-1" aria-label="Close modal">&times;</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div id="modal-body" class="p-5 overflow-y-auto text-sm text-gray-700 space-y-3"></div>
+
+      <!-- Modal Footer -->
+      <div id="modal-footer" class="no-print bg-gray-50 border-t border-gray-200 px-5 py-3 flex items-center justify-end gap-2"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 10. TOAST NOTIFICATION (CART & COPY FEEDBACK)                         -->
+  <!-- ===================================================================== -->
+  <div id="toast" class="no-print hidden fixed bottom-5 right-5 z-50 bg-navy-900 text-white border-l-4 border-gold-500 shadow-lg rounded px-4 py-3 flex items-center gap-3 text-xs max-w-sm">
+    <span id="toast-msg" class="font-medium"></span>
+    <button type="button" id="toast-action" onclick="navigateTo('registration'); hideToast();" class="bg-gold-500 hover:bg-gold-600 text-navy-900 font-bold px-2.5 py-1 rounded shrink-0 transition">
+      Go to Registration
+    </button>
+    <button type="button" onclick="hideToast()" class="text-gray-400 hover:text-white font-bold text-sm leading-none" aria-label="Dismiss">&times;</button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION DATA & INTERACTIVE LOGIC                                  -->
+  <!-- ===================================================================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 0. PORTAL CONFIGURATION (EDIT THESE BEFORE GOING LIVE)
+    // -------------------------------------------------------------------------
+    const PORTAL_CONFIG = {
+      APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwfPL4B9R5ThqdyKvgJlmbswc39oNlk-VcBQEB2jZWBYfync70_L9DuxcVDBcKDxi_T/exec",
+      UPI_ID: "9391166750-2@ybl",
+      UPI_ACCOUNT_NAME: "PAPPU SAI SARAN",
+      QR_IMAGE_PATH: "qr-payment.jpeg",
+      MAX_PDF_BYTES: 2 * 1024 * 1024,         // 2 MB max for PDF receipts
+      MAX_IMAGE_INPUT_BYTES: 10 * 1024 * 1024 // Up to 10 MB raw image (compressed before upload)
+    };
+
+    
+    const WORKSHOPS = [
+      {
+        id: "WS-01",
+        domain: "VLSI",
+        title: "VLSI Design",
+        partner: "Sudeep Gopavaram, Senior Design Engineer, Tata Electronics",
+        duration: "2 Days",
+        venue: "VLSI Laboratory, ECE Block",
+        fee: 400,
+        cert: "Official Joint Industry & UCEK ECE Certificate",
+        prereq: "Basic Digital Electronics & MOS circuits",
+        day1: "Will be discussed soon.",
+        day2: "Will be discussed soon."
+      },
+      {
+        id: "WS-02",
+        domain: "Embedded & IoT",
+        title: "PCB Designing",
+        partner: "Experts from ECE Dept. of UCEK",
+        duration: "2 Days",
+        venue: "Advanced Communication Lab",
+        fee: 150,
+        cert: "Official UCEK ECE Hands-On Certificate",
+        prereq: "No Prerequisites needed",
+        day1: "Will be discussed soon.",
+        day2: "Will be discussed soon."
+      },
+      {
+        id: "WS-03",
+        domain: "Communications",
+        title: "Antenna Design and Analysis",
+        partner: "Dr. K. Rama Devi, Assoc. Professor, UCEK",
+        duration: "2 Days",
+        venue: "Will be decided soon.",
+        fee: 150,
+        cert: "Official UCEK ECE Hands-On Certificate",
+        prereq: "No Prerequisites Needed",
+        day1: "Antenna Design and Analysis using MATLAB",
+        day2: "Antenna Design and Analysis using HFSS"
+      },
+      {
+        id: "WS-04",
+        domain: "AI & Robotics",
+        title: "Documentation using LaTex",
+        partner: "Prof. B. T. Krishna",
+        duration: "2 Days",
+        venue: "VLSI Lab, ECE Block",
+        fee: 250,
+        cert: "Official UCEK ECE Hands-On Certificate",
+        prereq: "No Prerequisites Needed",
+        day1: "Will be discussed soon.",
+        day2: "Will be discussed soon."
+      }
+    ];
+
+    const CONTESTS = [
+      {
+        id: "CT-01",
+        category: "Flagship Events",
+        title: "Paper Presentation",
+        teamSize: "Max 3 Members",
+        fee: 300,
+        feeLabel: "₹300 / team",
+        venue: "E-Classroom, ECE Dept., ",
+        coordinator: "Guda Yaswanth Reddy",
+        contact: "+91 7093427311",
+        rules: [
+          "Topics: VLSI, Embedded AI, 5G/6G, Signal Processing, Robotics, IoT, Sustainable Technologies.",
+          "Abstract submission deadline: December 20, 2026 via email after registration.",
+	  "Email: 23021a0419@jntucek.ac.in",
+          "Presentation time: 8 minutes + 2 minutes Q&A."
+        ]
+      },
+      {
+        id: "CT-02",
+        category: "Flagship Events",
+        title: "Project Expo",
+        teamSize: "Max 4 Members",
+        fee: 400,
+        feeLabel: "₹400/ team",
+        venue: "EDC Laboratory",
+        coordinator: "M. Harshith",
+	contact: "+91 8985958573",
+        rules: [
+          "Working hardware or hybrid hardware-software prototype is mandatory."
+        ]
+      },
+{
+        id: "CT-03",
+        category: "Flagship Events",
+        title: "Poster Presentation",
+        teamSize: "Max 2 Members",
+        fee: 150,
+        feeLabel: "₹150 per person",
+        venue: "Seminar Hall",
+        coordinator: "T. Surya",
+	contact: "+91 7989288028",
+        rules: [
+          "The poster should be in accordance with prescribed format. Please contact the coordinator for further details."
+        ]
+      },
+      {
+        id: "CT-04",
+        category: "Core ECE Technical",
+        title: "ESPARX Technical Quiz",
+        teamSize: "Individual",
+        fee: 150,
+        feeLabel: "₹150 / participant",
+        venue: "1st Year Classroom Section-B",
+        coordinator: "Gudivada Vijaya Deva Roy",
+	contact: "+91 7013592388",
+        rules: [
+          "Basic ECE courses"
+        ]
+      },
+      {
+        id: "CT-05",
+        category: "Coding & Hardware",
+        title: "Hackathon",
+        teamSize: "Individual",
+        fee: 150,
+        feeLabel: "₹150 / participant",
+        venue: "DSP Laboratory",
+        coordinator: "V. Yuvaraju Naik",
+	contact: "+91 9491424615",
+        rules: [
+          "If possible, bring your laptops."
+        ]
+      },
+      
+    ];
+
+    // -------------------------------------------------------------------------
+    // 2. APPLICATION STATE & HELPERS
+    // -------------------------------------------------------------------------
+    const state = {
+      currentView: 'home',
+      currentSlide: 0,
+      selectedItems: new Set(),
+      workshopFilter: 'All',
+      contestFilter: 'All',
+      preparedProof: null // Holds { fileName, mimeType, base64, sizeKB }
+    };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. NAVIGATION & ROUTING
+    // -------------------------------------------------------------------------
+    const VALID_VIEWS = ['home', 'about', 'workshops', 'contests', 'details', 'registration', 'contact'];
+
+    function navigateTo(viewId, subTab = null, options = {}) {
+      const { updateHash = true, scrollTop = true } = options;
+      if (!VALID_VIEWS.includes(viewId)) viewId = 'home';
+
+      state.currentView = viewId;
+
+      document.querySelectorAll('.app-view').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === viewId) {
+          btn.classList.add('bg-navy-900', 'border-gold-500', 'text-gold-500');
+          btn.classList.remove('border-transparent');
+        } else {
+          btn.classList.remove('bg-navy-900', 'border-gold-500', 'text-gold-500');
+          btn.classList.add('border-transparent');
+        }
+      });
+
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        if (btn.dataset.nav === viewId) {
+          btn.classList.add('bg-navy-800', 'text-gold-500');
+        } else {
+          btn.classList.remove('bg-navy-800', 'text-gold-500');
+        }
+      });
+
+      if (viewId === 'details') {
+        selectDetailTab(subTab || state.currentDetailTab || 'schedule', false);
+      }
+      if (viewId === 'registration') {
+        renderRegistrationCheckboxes();
+        updateFeeSummary();
+      }
+
+      if (updateHash) {
+        const targetHash = viewId === 'details'
+          ? `#details/${state.currentDetailTab || 'schedule'}`
+          : `#${viewId}`;
+        if (window.location.hash !== targetHash) {
+          window.location.hash = targetHash;
+        }
+      }
+
+      if (scrollTop) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function toggleMobileMenu(forceState = null) {
+      const menu = document.getElementById('mobile-menu');
+      if (forceState === false) menu.classList.add('hidden');
+      else menu.classList.toggle('hidden');
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. HERO CAROUSEL
+    // -------------------------------------------------------------------------
+    let slideInterval = null;
+    function showSlide(index) {
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('.hero-dot');
+      state.currentSlide = (index + slides.length) % slides.length;
+
+      slides.forEach((s, i) => s.classList.toggle('hidden', i !== state.currentSlide));
+      dots.forEach((d, i) => {
+        if (i === state.currentSlide) {
+          d.classList.add('w-6', 'bg-gold-500');
+          d.classList.remove('w-2', 'bg-gray-500');
+        } else {
+          d.classList.remove('w-6', 'bg-gold-500');
+          d.classList.add('w-2', 'bg-gray-500');
+        }
+      });
+    }
+    function nextSlide() { showSlide(state.currentSlide + 1); resetSlideTimer(); }
+    function prevSlide() { showSlide(state.currentSlide - 1); resetSlideTimer(); }
+    function goToSlide(idx) { showSlide(idx); resetSlideTimer(); }
+    function resetSlideTimer() {
+      clearInterval(slideInterval);
+      slideInterval = setInterval(() => showSlide(state.currentSlide + 1), 6500);
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. LEADERSHIP MESSAGES TABS
+    // -------------------------------------------------------------------------
+    function selectLeader(key) {
+      const data = LEADERSHIP_MESSAGES[key];
+      if (!data) return;
+
+      document.querySelectorAll('.leader-tab').forEach(tab => {
+        if (tab.dataset.leader === key) {
+          tab.classList.add('border-navy-800', 'text-navy-900', 'bg-white', 'font-semibold');
+          tab.classList.remove('border-transparent', 'text-gray-600');
+        } else {
+          tab.classList.remove('border-navy-800', 'text-navy-900', 'bg-white', 'font-semibold');
+          tab.classList.add('border-transparent', 'text-gray-600');
+        }
+      });
+
+      document.getElementById('leader-content').innerHTML = `
+        <div class="w-16 h-16 rounded-full bg-navy-900 text-gold-500 border-2 border-gold-500 flex items-center justify-center font-serif font-bold text-lg shrink-0">
+          ${data.initials}
+        </div>
+        <div>
+          <h4 class="font-serif font-bold text-navy-900 text-base">${data.name}</h4>
+          <p class="text-xs font-semibold text-navy-800 mb-2">${data.title}</p>
+          <p class="text-sm text-gray-700 leading-relaxed italic">"${data.message}"</p>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. WORKSHOPS & CONTESTS RENDERING + CART SYNC
+    // -------------------------------------------------------------------------
+    function renderWorkshops() {
+      const container = document.getElementById('workshops-grid');
+      const filtered = state.workshopFilter === 'All'
+        ? WORKSHOPS
+        : WORKSHOPS.filter(w => w.domain === state.workshopFilter);
+
+      container.innerHTML = filtered.map(w => {
+        const isSelected = state.selectedItems.has(w.id);
+        return `
+          <div class="bg-white border border-gray-200 rounded shadow-sm flex flex-col justify-between overflow-hidden">
+            <div class="p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold bg-navy-900 text-white px-2.5 py-0.5 rounded">${w.id}</span>
+                <span class="text-xs font-semibold text-navy-800 bg-navy-50 px-2.5 py-0.5 rounded">${w.domain}</span>
+              </div>
+              <h3 class="font-serif text-lg font-bold text-navy-900 leading-snug">${w.title}</h3>
+              <div class="text-xs text-gray-600 space-y-1.5 pt-1">
+                <p><strong>Resource Partner:</strong> ${w.partner}</p>
+                <p><strong>Duration:</strong> ${w.duration}</p>
+                <p><strong>Venue:</strong> ${w.venue}</p>
+                <p><strong>Certification:</strong> ${w.cert}</p>
+              </div>
+            </div>
+            <div class="bg-gray-50 border-t border-gray-200 px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+              <span class="font-serif text-lg font-bold text-navy-900">₹${w.fee}</span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="openWorkshopSyllabus('${w.id}')" class="px-3 py-1.5 text-xs font-semibold text-navy-900 bg-white border border-navy-800 rounded hover:bg-navy-50 transition">
+                  View Official Syllabus
+                </button>
+                <button type="button" onclick="toggleCartItem('${w.id}')" class="px-3 py-1.5 text-xs font-bold rounded transition ${isSelected ? 'bg-green-700 text-white hover:bg-green-800' : 'bg-gold-500 text-navy-900 hover:bg-gold-600'}">
+                  ${isSelected ? '✓ Added' : 'Add to Registration'}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterWorkshops(domain) {
+      state.workshopFilter = domain;
+      document.querySelectorAll('.ws-filter-btn').forEach(btn => {
+        btn.className = btn.dataset.filter === domain
+          ? 'ws-filter-btn px-3.5 py-1.5 rounded text-xs font-semibold bg-navy-800 text-white'
+          : 'ws-filter-btn px-3.5 py-1.5 rounded text-xs font-semibold bg-white border border-gray-300 text-gray-700 hover:bg-gray-100';
+      });
+      renderWorkshops();
+    }
+
+    function renderContests() {
+      const container = document.getElementById('contests-grid');
+      const filtered = state.contestFilter === 'All'
+        ? CONTESTS
+        : CONTESTS.filter(c => c.category === state.contestFilter);
+
+      container.innerHTML = filtered.map(c => {
+        const isSelected = state.selectedItems.has(c.id);
+        return `
+          <div class="bg-white border border-gray-200 rounded shadow-sm flex flex-col justify-between overflow-hidden">
+            <div class="p-5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold bg-navy-900 text-white px-2.5 py-0.5 rounded">${c.id}</span>
+              </div>
+              <h3 class="font-serif text-base font-bold text-navy-900 leading-snug">${c.title}</h3>
+              <div class="text-xs text-gray-600 space-y-1 pt-1">
+                <p><strong>Team Size:</strong> ${c.teamSize}</p>
+                <p><strong>Entry Fee:</strong> ${c.feeLabel}</p>
+                <p><strong>Venue:</strong> ${c.venue}</p>
+                <p><strong>Student Coordinator:</strong> ${c.coordinator}</p>
+                <p><strong>Mobile:</strong> ${c.contact} </p>
+              </div>
+            </div>
+            <div class="bg-gray-50 border-t border-gray-200 px-5 py-3 flex items-center justify-between gap-2">
+              <button type="button" onclick="openContestRules('${c.id}')" class="px-3 py-1.5 text-xs font-semibold text-navy-900 bg-white border border-navy-800 rounded hover:bg-navy-50 transition">
+                Rules &amp; Guidelines
+              </button>
+              <button type="button" onclick="toggleCartItem('${c.id}')" class="px-3 py-1.5 text-xs font-bold rounded transition ${isSelected ? 'bg-green-700 text-white hover:bg-green-800' : 'bg-gold-500 text-navy-900 hover:bg-gold-600'}">
+                ${isSelected ? '✓ Added' : 'Add to Registration'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterContests(cat) {
+      state.contestFilter = cat;
+      document.querySelectorAll('.ct-filter-btn').forEach(btn => {
+        btn.className = btn.dataset.filter === cat
+          ? 'ct-filter-btn px-3.5 py-1.5 rounded text-xs font-semibold bg-navy-800 text-white'
+          : 'ct-filter-btn px-3.5 py-1.5 rounded text-xs font-semibold bg-white border border-gray-300 text-gray-700 hover:bg-gray-100';
+      });
+      renderContests();
+    }
+
+    function toggleCartItem(id) {
+      if (state.selectedItems.has(id)) {
+        state.selectedItems.delete(id);
+        showToast(`Removed ${id} from Registration.`, true);
+      } else {
+        state.selectedItems.add(id);
+        showToast(`Added ${id} to Registration.`, true);
+      }
+      updateNavCartBadge();
+      renderWorkshops();
+      renderContests();
+      if (state.currentView === 'registration') {
+        renderRegistrationCheckboxes();
+        updateFeeSummary();
+      }
+    }
+
+    function updateNavCartBadge() {
+      const badge = document.getElementById('nav-cart-badge');
+      const count = state.selectedItems.size;
+      if (count > 0) {
+        badge.textContent = count;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. DETAILS & SCHEDULE SUB-TABS
+    // -------------------------------------------------------------------------
+    function selectDetailTab(tabName, updateHash = true) {
+      if (!document.getElementById(`dtab-${tabName}`)) tabName = 'schedule';
+      state.currentDetailTab = tabName;
+
+      document.querySelectorAll('.detail-panel').forEach(p => p.classList.add('hidden'));
+      const activePanel = document.getElementById(`dtab-${tabName}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.detail-tab').forEach(btn => {
+        btn.className = btn.dataset.dtab === tabName
+          ? 'detail-tab px-4 py-2.5 text-sm font-semibold rounded-t bg-navy-800 text-white'
+          : 'detail-tab px-4 py-2.5 text-sm font-semibold rounded-t bg-white text-gray-700 border border-b-0 border-gray-200 hover:bg-gray-50';
+      });
+
+      if (updateHash && state.currentView === 'details') {
+        const targetHash = `#details/${tabName}`;
+        if (window.location.hash !== targetHash) {
+          window.location.hash = targetHash;
+        }
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. REGISTRATION PORTAL, UPI HELPERS, FILE COMPRESSION & APPS SCRIPT POST
+    // -------------------------------------------------------------------------
+    function renderRegistrationCheckboxes() {
+      const wsList = document.getElementById('reg-workshops-list');
+      const ctList = document.getElementById('reg-contests-list');
+
+      wsList.innerHTML = WORKSHOPS.map(w => `
+        <label class="flex items-start gap-2.5 p-2.5 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer text-xs">
+          <input type="checkbox" value="${w.id}" ${state.selectedItems.has(w.id) ? 'checked' : ''} onchange="onRegCheckboxChange('${w.id}', this.checked)" class="mt-0.5 accent-navy-800" />
+          <div>
+            <span class="font-bold text-navy-900">${w.id}:</span> ${w.title}
+            <span class="block text-navy-800 font-semibold">₹${w.fee}</span>
+          </div>
+        </label>
+      `).join('');
+
+      ctList.innerHTML = CONTESTS.map(c => `
+        <label class="flex items-start gap-2.5 p-2.5 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer text-xs">
+          <input type="checkbox" value="${c.id}" ${state.selectedItems.has(c.id) ? 'checked' : ''} onchange="onRegCheckboxChange('${c.id}', this.checked)" class="mt-0.5 accent-navy-800" />
+          <div>
+            <span class="font-bold text-navy-900">${c.id}:</span> ${c.title}
+            <span class="block text-navy-800 font-semibold">₹${c.fee}</span>
+          </div>
+        </label>
+      `).join('');
+    }
+
+    function onRegCheckboxChange(id, checked) {
+      if (checked) state.selectedItems.add(id);
+      else state.selectedItems.delete(id);
+      updateNavCartBadge();
+      updateFeeSummary();
+    }
+
+    function updateFeeSummary() {
+      const listEl = document.getElementById('fee-items-list');
+      const totalEl = document.getElementById('fee-total');
+      const qrBadgeEl = document.getElementById('qr-amount-badge');
+      const inlineAmtEl = document.getElementById('inline-payable-amt');
+      const accomChecked = document.getElementById('reg-accom')?.checked || false;
+
+      let total = 0;
+      const rows = [];
+
+      WORKSHOPS.forEach(w => {
+        if (state.selectedItems.has(w.id)) {
+          total += w.fee;
+          rows.push(`<div class="flex justify-between text-xs gap-2"><span><strong>${w.id}</strong> ${w.title}</span><span class="font-semibold shrink-0">₹${w.fee}</span></div>`);
+        }
+      });
+
+      CONTESTS.forEach(c => {
+        if (state.selectedItems.has(c.id)) {
+          total += c.fee;
+          rows.push(`<div class="flex justify-between text-xs gap-2"><span><strong>${c.id}</strong> ${c.title}</span><span class="font-semibold shrink-0">₹${c.fee}</span></div>`);
+        }
+      });
+
+      if (accomChecked) {
+        total += 0;
+        rows.push(`<div class="flex justify-between text-xs text-navy-800 gap-2"><span><strong>HOSTEL</strong> Outstation Accommodation (2 Days)</span><span class="font-semibold shrink-0">0</span></div>`);
+      }
+
+      listEl.innerHTML = rows.length === 0
+        ? `<p class="text-xs text-gray-500 italic">No workshops or contests selected yet.</p>`
+        : rows.join('');
+
+      totalEl.textContent = `₹${total}`;
+      if (qrBadgeEl) qrBadgeEl.textContent = `Pay ₹${total}`;
+      if (inlineAmtEl) inlineAmtEl.textContent = `₹${total}`;
+    }
+
+    function copyUpiId() {
+      const upi = PORTAL_CONFIG.UPI_ID;
+      const btn = document.getElementById('copy-upi-btn');
+      navigator.clipboard.writeText(upi).then(() => {
+        btn.textContent = "✓ Copied!";
+        showToast(`Copied UPI ID: ${upi}`, false);
+        setTimeout(() => { btn.textContent = "Copy UPI ID"; }, 2000);
+      }).catch(() => {
+        prompt("Copy Official UPI ID:", upi);
+      });
+    }
+
+    // Client-side file validation & image compression via HTML5 Canvas
+    async function handleProofFileChange(event) {
+      const input = event.target;
+      const statusEl = document.getElementById('proof-status');
+      const file = input.files && input.files[0];
+      state.preparedProof = null;
+
+      if (!file) {
+        statusEl.className = "text-[11px] text-gray-500 mt-1";
+        statusEl.textContent = "Accepted: JPG, PNG (auto-compressed) or PDF (max 2 MB).";
+        return;
+      }
+
+      const allowedTypes = ['image/jpeg', 'image/png', 'application/pdf'];
+      if (!allowedTypes.includes(file.type)) {
+        statusEl.className = "text-[11px] text-crimson-700 font-semibold mt-1";
+        statusEl.textContent = "Unsupported format. Please upload a JPG, PNG, or PDF file.";
+        input.value = "";
+        return;
+      }
+
+      try {
+        if (file.type === 'application/pdf') {
+          if (file.size > PORTAL_CONFIG.MAX_PDF_BYTES) {
+            statusEl.className = "text-[11px] text-crimson-700 font-semibold mt-1";
+            statusEl.textContent = "PDF exceeds 2 MB limit. Please upload a smaller PDF or a screenshot.";
+            input.value = "";
+            return;
+          }
+          statusEl.className = "text-[11px] text-navy-800 mt-1";
+          statusEl.textContent = "Reading PDF receipt...";
+          const base64 = await readFileAsBase64(file);
+          const sizeKB = Math.round(file.size / 1024);
+          state.preparedProof = {
+            fileName: file.name,
+            mimeType: 'application/pdf',
+            base64,
+            sizeKB
+          };
+          statusEl.className = "text-[11px] text-green-700 font-semibold mt-1";
+          statusEl.textContent = `✓ PDF ready: ${file.name} (${sizeKB} KB)`;
+        } else {
+          if (file.size > PORTAL_CONFIG.MAX_IMAGE_INPUT_BYTES) {
+            statusEl.className = "text-[11px] text-crimson-700 font-semibold mt-1";
+            statusEl.textContent = "Image exceeds 10 MB. Please choose a smaller screenshot.";
+            input.value = "";
+            return;
+          }
+          statusEl.className = "text-[11px] text-navy-800 mt-1";
+          statusEl.textContent = "Optimizing screenshot for fast upload...";
+          const compressed = await compressImageToJpeg(file, 1280, 0.78);
+          state.preparedProof = compressed;
+          statusEl.className = "text-[11px] text-green-700 font-semibold mt-1";
+          statusEl.textContent = `✓ Receipt ready: ${compressed.fileName} (optimized to ${compressed.sizeKB} KB)`;
+        }
+      } catch (err) {
+        statusEl.className = "text-[11px] text-crimson-700 font-semibold mt-1";
+        statusEl.textContent = "Could not process the selected file. Please try another screenshot or PDF.";
+        input.value = "";
+      }
+    }
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(',')[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function compressImageToJpeg(file, maxDim, quality) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            const base64 = dataUrl.split(',')[1];
+            const sizeKB = Math.round((base64.length * 3) / 4 / 1024);
+            const cleanBaseName = file.name.replace(/\.[^/.]+$/, '');
+            resolve({
+              fileName: `${cleanBaseName}.jpg`,
+              mimeType: 'image/jpeg',
+              base64,
+              sizeKB
+            });
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleRegistrationSubmit(e) {
+      e.preventDefault();
+      const errBox = document.getElementById('reg-error');
+      const submitBtn = document.getElementById('reg-submit-btn');
+      const submitLabel = document.getElementById('reg-submit-label');
+      errBox.classList.add('hidden');
+
+      const name = document.getElementById('reg-name').value.trim();
+      const gender = document.getElementById('reg-gender').value;
+      const email = document.getElementById('reg-email').value.trim();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const college = document.getElementById('reg-college').value.trim();
+      const roll = document.getElementById('reg-roll').value.trim();
+      const dept = document.getElementById('reg-dept').value;
+      const year = document.getElementById('reg-year').value;
+      const team = document.getElementById('reg-team').value.trim();
+      const accom = document.getElementById('reg-accom').checked;
+      const utr = document.getElementById('reg-utr').value.trim();
+      const payerName = document.getElementById('reg-payer').value.trim();
+
+      if (!name || !gender || !email || !/^\d{10}$/.test(phone) || !college || !roll) {
+        errBox.textContent = "Please complete all mandatory academic fields with a valid 10-digit mobile number and email address.";
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (state.selectedItems.size === 0) {
+        errBox.textContent = "Please select at least one Workshop or Technical Contest before submitting.";
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (!/^\d{12}$/.test(utr)) {
+        errBox.textContent = "Please enter a valid 12-digit numeric UTR / UPI Reference Number from your payment receipt.";
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (!state.preparedProof) {
+        errBox.textContent = "Please attach your payment screenshot (JPG/PNG) or PDF receipt before submitting.";
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (!PORTAL_CONFIG.APPS_SCRIPT_URL || PORTAL_CONFIG.APPS_SCRIPT_URL.includes("PASTE_YOUR_")) {
+        errBox.textContent = "Backend not configured yet: Paste your deployed Google Apps Script Web App URL into PORTAL_CONFIG.APPS_SCRIPT_URL inside the HTML file.";
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      // Compute event list & total fee
+      let total = 0;
+      const eventLabels = [];
+      const eventRows = [];
+
+      WORKSHOPS.forEach(w => {
+        if (state.selectedItems.has(w.id)) {
+          total += w.fee;
+          eventLabels.push(`${w.id}: ${w.title}`);
+          eventRows.push(`<tr><td class="border px-3 py-1.5 font-semibold">${w.id}</td><td class="border px-3 py-1.5">${w.title} (Workshop)</td><td class="border px-3 py-1.5 text-right">₹${w.fee}</td></tr>`);
+        }
+      });
+      CONTESTS.forEach(c => {
+        if (state.selectedItems.has(c.id)) {
+          total += c.fee;
+          eventLabels.push(`${c.id}: ${c.title}`);
+          eventRows.push(`<tr><td class="border px-3 py-1.5 font-semibold">${c.id}</td><td class="border px-3 py-1.5">${c.title} (Contest)</td><td class="border px-3 py-1.5 text-right">₹${c.fee}</td></tr>`);
+        }
+      });
+      if (accom) {
+        total += 0;
+        eventRows.push(`<tr><td class="border px-3 py-1.5 font-semibold">HSTL</td><td class="border px-3 py-1.5">UCEK Campus Hostel Accommodation (2 Days)</td><td class="border px-3 py-1.5 text-right"></td></tr>`);
+      }
+
+      const payload = {
+        action: "registration",
+        name,
+        gender,
+        email,
+        phone,
+        college,
+        roll,
+        dept,
+        year,
+        team,
+        events: eventLabels.join(", "),
+        accommodation: accom ? "Yes (2 Days)" : "No",
+        totalFee: total,
+        utr,
+        payerName: payerName || name,
+        proof: state.preparedProof
+      };
+
+      // Lock button & upload to Google Apps Script (NO no-cors!)
+      submitBtn.disabled = true;
+      submitLabel.textContent = "Uploading Receipt & Recording Registration...";
+
+      try {
+        const response = await fetch(PORTAL_CONFIG.APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error(`Server returned HTTP ${response.status}. Please try again.`);
+        }
+
+        const result = await response.json();
+
+        if (result.status !== "ok" || !result.delegateId) {
+          throw new Error(result.message || "Registration could not be saved. Please verify your details and try again.");
+        }
+
+        // Success -> Generate Official Provisional Delegate Slip using Server-Assigned ID
+        const regId = result.delegateId;
+        const slipHtml = `
+          <div id="printable-slip" class="bg-white border-2 border-navy-900 p-5 rounded space-y-4">
+            <div class="flex items-center justify-between gap-3 border-b-2 border-gold-500 pb-3">
+              <img src="jntuk-logo.png" alt="JNTUK" class="h-14 w-auto object-contain shrink-0" onerror="this.style.display='none'" />
+              <div class="text-center flex-1">
+                <p class="text-[10px] font-bold uppercase text-navy-800">University College of Engineering Kakinada (Autonomous), JNTUK</p>
+                <h4 class="font-serif text-base sm:text-lg font-bold text-navy-900">ESPARX 2K26 — Delegate Registration Slip</h4>
+                <p class="text-xs text-gray-600">Department of Electronics &amp; Communication Engineering</p>
+              </div>
+              <img src="esparx_logo2.png" alt="ESPARX 2K26" class="h-14 w-auto object-contain shrink-0" onerror="this.style.display='none'" />
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-navy-50 px-3 py-2 rounded text-xs border border-navy-800/20">
+              <span><strong>Delegate ID:</strong> <span class="font-mono font-bold text-navy-900 text-sm">${escapeHtml(regId)}</span></span>
+              <span class="font-semibold text-navy-800">Symposium Dates: December 22–23, 2026</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
+              <p><strong>Delegate Name:</strong> ${escapeHtml(name)} (${escapeHtml(gender)})</p>
+              <p><strong>Roll No / ID:</strong> ${escapeHtml(roll)}</p>
+              <p><strong>Institution:</strong> ${escapeHtml(college)}</p>
+              <p><strong>Dept / Year:</strong> ${escapeHtml(dept)} — ${escapeHtml(year)}</p>
+              <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+              <p><strong>Mobile:</strong> +91 ${escapeHtml(phone)}</p>
+              ${team ? `<p class="col-span-2"><strong>Team Members:</strong> ${escapeHtml(team)}</p>` : ''}
+            </div>
+
+            <table class="w-full text-xs border-collapse">
+              <thead class="bg-gray-100 text-navy-900">
+                <tr>
+                  <th class="border px-3 py-1.5 text-left">Code</th>
+                  <th class="border px-3 py-1.5 text-left">Registered Event / Facility</th>
+                  <th class="border px-3 py-1.5 text-right">Fee</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${eventRows.join('')}
+                <tr class="bg-navy-50 font-bold text-navy-900">
+                  <td colspan="2" class="border px-3 py-2 text-right">Total Fee</td>
+                  <td class="border px-3 py-2 text-right">₹${total}</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="flex items-center justify-between gap-4 pt-2 border-t border-gray-200">
+              <p class="text-[11px] text-gray-600 leading-relaxed">
+                <strong>Reporting Instructions:</strong> Please carry this slip (printed or PDF) along with your valid <strong>College ID Card</strong> to the ECE Registration Desk on <strong>December 22, 2026 at 08:30 AM</strong>.
+              </p>
+              <svg class="w-14 h-14 shrink-0 border border-gray-300 p-1" viewBox="0 0 36 36" fill="#0b2241" xmlns="http://www.w3.org/2000/svg" aria-label="Delegate Seal">
+                <rect x="2" y="2" width="10" height="10" fill="none" stroke="#0b2241" stroke-width="2"/><rect x="5" y="5" width="4" height="4"/>
+                <rect x="24" y="2" width="10" height="10" fill="none" stroke="#0b2241" stroke-width="2"/><rect x="27" y="5" width="4" height="4"/>
+                <rect x="2" y="24" width="10" height="10" fill="none" stroke="#0b2241" stroke-width="2"/><rect x="5" y="27" width="4" height="4"/>
+                <rect x="15" y="4" width="3" height="3"/><rect x="19" y="8" width="3" height="3"/><rect x="15" y="15" width="6" height="6"/>
+                <rect x="24" y="16" width="4" height="4"/><rect x="30" y="20" width="4" height="4"/><rect x="16" y="25" width="4" height="4"/>
+                <rect x="24" y="26" width="3" height="6"/><rect x="29" y="29" width="5" height="5"/>
+              </svg>
+            </div>
+          </div>
+        `;
+
+        openModal(
+          "Registration Complete — Delegate Slip",
+          slipHtml,
+          `<button type="button" onclick="window.print()" class="px-4 py-1.5 text-xs font-bold text-navy-900 bg-gold-500 hover:bg-gold-600 rounded">Print / Save as PDF</button>
+           <button type="button" onclick="closeModal()" class="px-4 py-1.5 text-xs font-semibold text-gray-700 bg-white border border-gray-300 rounded hover:bg-gray-100">Close</button>`
+        );
+
+        // Reset form and cart after verified save
+        document.getElementById('registration-form').reset();
+        state.selectedItems.clear();
+        state.preparedProof = null;
+        document.getElementById('proof-status').className = "text-[11px] text-gray-500 mt-1";
+        document.getElementById('proof-status').textContent = "Accepted: JPG, PNG (auto-compressed) or PDF (max 2 MB).";
+        updateNavCartBadge();
+        renderWorkshops();
+        renderContests();
+        renderRegistrationCheckboxes();
+        updateFeeSummary();
+
+      } catch (err) {
+        errBox.textContent = err.message || "Network error while submitting registration. Please check your connection and try again.";
+        errBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitLabel.textContent = "Submit Registration & Generate Provisional Slip";
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. MODALS (SYLLABUS, RULES, OFFICIAL CIRCULARS)
+    // -------------------------------------------------------------------------
+    function openWorkshopSyllabus(id) {
+      const w = WORKSHOPS.find(item => item.id === id);
+      if (!w) return;
+      openModal(
+        `${w.id} — Official Workshop Syllabus`,
+        `
+          <div class="space-y-3">
+            <h4 class="font-serif text-base font-bold text-navy-900">${w.title}</h4>
+            <p class="text-xs text-gray-600"><strong>Venue:</strong> ${w.venue} &bull; <strong>Fee:</strong> ₹${w.fee}</p>
+            <div class="bg-navy-50 p-3 rounded border border-gray-200 text-xs">
+              <strong>Prerequisites:</strong> ${w.prereq}
+            </div>
+            <div class="space-y-2 text-xs">
+              <p><strong class="text-navy-900">Day 1 Modules:</strong> ${w.day1}</p>
+              <p><strong class="text-navy-900">Day 2 Modules:</strong> ${w.day2}</p>
+              <p><strong class="text-navy-900">Lab Kit &amp; Software:</strong> Licensed workstation tools and hardware kits provided in-lab during sessions.</p>
+            </div>
+          </div>
+        `
+      );
+    }
+
+    function openContestRules(id) {
+      const c = CONTESTS.find(item => item.id === id);
+      if (!c) return;
+      openModal(
+        `${c.id} — Official Rules & Guidelines`,
+        `
+          <div class="space-y-3">
+            <h4 class="font-serif text-base font-bold text-navy-900">${c.title}</h4>
+            <p class="text-xs text-gray-600"><strong>Team Size:</strong> ${c.teamSize} &bull; <strong>Entry Fee:</strong> ${c.feeLabel}</p>
+            <ul class="list-disc list-inside space-y-1.5 text-xs text-gray-700">
+              ${c.rules.map(r => `<li>${r}</li>`).join('')}
+            </ul>
+          </div>
+        `
+      );
+    }
+
+    function openNoticeModal(type) {
+      const notices = {
+        brochure: {
+          title: "Official Information Brochure — ESPARX 2K26",
+          body: `
+            <p><strong>Ref:</strong> UCEK/ECE/ESPARX-2K26/BROCHURE/01 &bull; <strong>Date:</strong> Dec 01, 2026</p>
+            <p>The Department of Electronics &amp; Communication Engineering, University College of Engineering Kakinada (Autonomous), JNTUK cordially invites students from all engineering institutions to participate in <strong>ESPARX 2K26</strong> on <strong>December 22–23, 2026</strong>.</p>
+            <ul class="list-disc list-inside space-y-1 text-xs">
+              <li><strong>4 Industry-Certified Workshops:</strong> VLSI, Edge AI &amp; IoT, 5G RF Antenna, ROS2 Robotics.</li>
+              <li><strong>6 National Technical Contests:</strong> ₹1,50,000+ Total Cash Prizes &amp; Merit Certificates.</li>
+              <li><strong>Campus Hospitality:</strong> Separate boys &amp; girls hostel accommodation.</li>
+            </ul>
+          `
+        },
+        paper: {
+          title: "IEEE Paper Format & Abstract Guidelines (Technovision)",
+          body: `
+            <p><strong>Ref:</strong> UCEK/ECE/ESPARX-2K26/TECH/02 &bull; <strong>Deadline:</strong> December 15, 2026</p>
+            <ul class="list-disc list-inside space-y-1.5 text-xs">
+              <li>Manuscripts must adhere strictly to standard IEEE A4 double-column conference format.</li>
+              <li>Maximum length: 6 pages including figures and references.</li>
+              <li>Plagiarism check: Similarity index must be strictly below 15%.</li>
+              <li>Send abstract &amp; Delegate ID to <strong>esparx2k26fest@gmail.com</strong> with subject line <code>CT-01 Paper Submission</code>.</li>
+            </ul>
+          `
+        },
+        fees: {
+          title: "Official Registration Fee & UPI Payment Circular",
+          body: `
+            <p><strong>Ref:</strong> UCEK/ECE/ESPARX-2K26/FIN/03</p>
+            <p class="text-xs">All workshop fees range between ₹650 – ₹800 per participant, and contest entry fees range between ₹200 – ₹400. Remit the exact fee via the Official UPI QR Code on the Registration Portal (UPI ID: <code>${PORTAL_CONFIG.UPI_ID}</code>), then enter your 12-digit UTR and attach the receipt to receive your Provisional Delegate Slip.</p>
+          `
+        }
+      };
+      const n = notices[type];
+      if (n) openModal(n.title, n.body);
+    }
+
+    function openModal(title, bodyHtml, footerHtml = null) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+      document.getElementById('modal-footer').innerHTML = footerHtml ||
+        `<button type="button" onclick="closeModal()" class="px-4 py-1.5 text-xs font-semibold text-gray-700 bg-white border border-gray-300 rounded hover:bg-gray-100">Close</button>`;
+      document.getElementById('app-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('app-modal').classList.add('hidden');
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. CONTACT INQUIRY (CONNECTED TO GOOGLE SHEETS) & TOAST FEEDBACK
+    // -------------------------------------------------------------------------
+    async function handleContactSubmit(e) {
+      e.preventDefault();
+      const feedback = document.getElementById('contact-feedback');
+      const btn = document.getElementById('contact-submit-btn');
+      const name = document.getElementById('inq-name').value.trim();
+      const email = document.getElementById('inq-email').value.trim();
+      const subject = document.getElementById('inq-subject').value.trim();
+      const message = document.getElementById('inq-message').value.trim();
+
+      feedback.classList.add('hidden');
+
+      if (!PORTAL_CONFIG.APPS_SCRIPT_URL || PORTAL_CONFIG.APPS_SCRIPT_URL.includes("PASTE_YOUR_")) {
+        feedback.className = "bg-red-50 border border-crimson-700 text-crimson-700 text-xs font-medium px-4 py-3 rounded";
+        feedback.textContent = "Backend URL not configured yet. Please paste your Apps Script URL into PORTAL_CONFIG.APPS_SCRIPT_URL.";
+        feedback.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+
+      try {
+        const res = await fetch(PORTAL_CONFIG.APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "contact", name, email, subject, message })
+        });
+        const result = await res.json();
+        if (result.status !== "ok") throw new Error(result.message || "Could not submit inquiry.");
+
+        feedback.className = "bg-green-50 border border-green-600 text-green-800 text-xs font-medium px-4 py-3 rounded";
+        feedback.innerHTML = `<strong>Acknowledgment (${escapeHtml(result.inquiryId)}):</strong> Thank you, ${escapeHtml(name)}. Your inquiry has been logged with the ESPARX 2K26 ECE Helpdesk.`;
+        feedback.classList.remove('hidden');
+        e.target.reset();
+      } catch (err) {
+        feedback.className = "bg-red-50 border border-crimson-700 text-crimson-700 text-xs font-medium px-4 py-3 rounded";
+        feedback.textContent = err.message || "Network error while submitting inquiry. Please try again.";
+        feedback.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit Inquiry";
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg, showCartLink = true) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-action').classList.toggle('hidden', !showCartLink);
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 3500);
+    }
+    function hideToast() {
+      document.getElementById('toast').classList.add('hidden');
+    }
+
+    // -------------------------------------------------------------------------
+    // 11. INITIALIZATION
+    // -------------------------------------------------------------------------
+// -------------------------------------------------------------------------
+    // LIVE SYMPOSIUM COUNTDOWN (DEC 22, 2026 - 09:00 AM IST)
+    // -------------------------------------------------------------------------
+    function startSymposiumCountdown() {
+      const regOpenTime = new Date("2026-12-01T00:00:00+05:30").getTime();
+      const eventStart  = new Date("2026-12-22T09:00:00+05:30").getTime();
+      const eventEnd    = new Date("2026-12-23T17:30:00+05:30").getTime();
+
+      const gridEl = document.getElementById("countdown-grid");
+      const statusEl = document.getElementById("countdown-status");
+      const progressEl = document.getElementById("cd-progress");
+
+      const updateTimer = () => {
+        const now = Date.now();
+        const diff = eventStart - now;
+
+        if (diff > 0) {
+          const days  = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+          const mins  = Math.floor((diff / (1000 * 60)) % 60);
+          const secs  = Math.floor((diff / 1000) % 60);
+
+          document.getElementById("cd-days").textContent  = String(days).padStart(2, "0");
+          document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+          document.getElementById("cd-mins").textContent  = String(mins).padStart(2, "0");
+          document.getElementById("cd-secs").textContent  = String(secs).padStart(2, "0");
+
+          const pct = Math.min(100, Math.max(5, ((now - regOpenTime) / (eventStart - regOpenTime)) * 100));
+          if (progressEl) progressEl.style.width = `${pct.toFixed(1)}%`;
+        } else if (now <= eventEnd) {
+          gridEl.classList.add("hidden");
+          statusEl.classList.remove("hidden");
+          statusEl.querySelector("p:first-child").textContent = "ESPARX 2K26 Is Live Now!";
+          statusEl.querySelector("p:last-child").textContent = "Welcome to Department of ECE, UCEK (Autonomous).";
+          if (progressEl) progressEl.style.width = "100%";
+        } else {
+          gridEl.classList.add("hidden");
+          statusEl.classList.remove("hidden");
+          statusEl.querySelector("p:first-child").textContent = "ESPARX 2K26 Concluded";
+          statusEl.querySelector("p:last-child").textContent = "Thank you for participating in ESPARX 2K26.";
+          if (progressEl) progressEl.style.width = "100%";
+        }
+      };
+
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    }    
+function restoreViewFromHash(isInitialLoad = false) {
+      const rawHash = window.location.hash.replace(/^#/, '').trim();
+      const [viewPart, subTabPart] = rawHash.split('/');
+      const viewId = VALID_VIEWS.includes(viewPart) ? viewPart : 'home';
+      const subTab = viewId === 'details' ? (subTabPart || 'schedule') : null;
+
+      if (!isInitialLoad && viewId === state.currentView && (!subTab || subTab === state.currentDetailTab)) {
+        return;
+      }
+
+      navigateTo(viewId, subTab, {
+        updateHash: false,
+        scrollTop: !isInitialLoad
+      });
+    }
+
+    window.addEventListener('hashchange', () => restoreViewFromHash(false));
+function initPortal() {
+      // Run countdown immediately so an unrelated DOM change cannot block it
+      startSymposiumCountdown();
+
+      // Safe UPI config sync (won't crash if any element was edited/removed)
+      const upiIdEl   = document.getElementById('display-upi-id');
+      const upiNameEl = document.getElementById('display-upi-name');
+      const qrImgEl   = document.getElementById('payment-qr-img');
+      const qrDlEl    = document.getElementById('download-qr-btn');
+
+      if (typeof PORTAL_CONFIG !== 'undefined') {
+        if (upiIdEl)   upiIdEl.textContent   = PORTAL_CONFIG.UPI_ID;
+        if (upiNameEl) upiNameEl.textContent = PORTAL_CONFIG.UPI_ACCOUNT_NAME;
+        if (qrImgEl)   qrImgEl.src           = PORTAL_CONFIG.QR_IMAGE_PATH;
+        if (qrDlEl)    qrDlEl.href           = PORTAL_CONFIG.QR_IMAGE_PATH;
+      }
+
+      const initSteps = [
+        () => restoreViewFromHash(true),
+        () => selectLeader('vc'),
+        () => renderWorkshops(),
+        () => renderContests(),
+        () => resetSlideTimer()
+      ];
+
+      initSteps.forEach(fn => {
+        try { fn(); } catch (err) { console.error("Portal init warning:", err); }
+      });
+
+      const modal = document.getElementById('app-modal');
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target.id === 'app-modal') closeModal();
+        });
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPortal);
+    } else {
+      initPortal();
+    }  </script>
+</body>
+</html>
