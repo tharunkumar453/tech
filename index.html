@@ -1685,7 +1685,8 @@
         cert: "Official Joint Industry & UCEK ECE Certificate",
         prereq: "Basic Digital Electronics & MOS circuits",
         day1: "Will be discussed soon.",
-        day2: "Will be discussed soon."
+        day2: "Will be discussed soon.",
+	poster: '<a href="poster1.jpeg" target="_blank">Click Here</a>'
       },
       {
         id: "WS-02",
@@ -1736,6 +1737,7 @@
         teamSize: "Max 3 Members",
         date: "23 December 2026",
         fee: 300,
+        poster: '<a href="poster2.png"> Click Here </a>',
         feeLabel: "₹300 / team",
         venue: "E-Classroom, ECE Dept., ",
         coordinator: "Guda Yaswanth Reddy",
@@ -1970,11 +1972,12 @@
               </div>
               <h3 class="font-serif text-lg font-bold text-navy-900 leading-snug">${w.title}</h3>
               <div class="text-xs text-gray-600 space-y-1.5 pt-1">
-                <p><strong>Resource Partner:</strong> ${w.partner}</p>
-                <p><strong>Duration:</strong> ${w.duration}</p>
-                <p><strong>Venue:</strong> ${w.venue}</p>
-                <p><strong>Certification:</strong> ${w.cert}</p>
-              </div>
+  <p><strong>Resource Partner:</strong> ${w.partner}</p>
+  ${w.poster ? `<p><strong>Poster:</strong> ${w.poster}</p>` : ''}
+  <p><strong>Duration:</strong> ${w.duration}</p>
+  <p><strong>Venue:</strong> ${w.venue}</p>
+  <p><strong>Certification:</strong> ${w.cert}</p>
+</div>
             </div>
             <div class="bg-gray-50 border-t border-gray-200 px-5 py-3 flex flex-wrap items-center justify-between gap-2">
               <span class="font-serif text-lg font-bold text-navy-900">₹${w.fee}</span>
@@ -2021,6 +2024,7 @@
                 <p><strong>Team Size:</strong> ${c.teamSize}</p>
                 <p><strong>Entry Fee:</strong> ${c.feeLabel}</p>
   		<p><strong>Date: </strong> ${c.date}</p>
+                ${c.poster ? `<p><strong>Poster:</strong> ${c.poster}</p>` : ''}
                 <p><strong>Venue:</strong> ${c.venue}</p>
                 <p><strong>Student Coordinator:</strong> ${c.coordinator}</p>
                 <p><strong>Mobile:</strong> ${c.contact} </p>
