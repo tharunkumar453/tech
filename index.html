@@ -1759,6 +1759,7 @@
       UPI_ID: "9391166750-2@ybl",
       UPI_ACCOUNT_NAME: "PAPPU SAI SARAN",
       QR_IMAGE_PATH: "qr-payment.jpeg",
+      ACCOMMODATION_FEE_PER_PERSON: 250,      // Change accommodation fee per participant here
       MAX_PDF_BYTES: 2 * 1024 * 1024,         // 2 MB max for PDF receipts
       MAX_IMAGE_INPUT_BYTES: 10 * 1024 * 1024 // Up to 10 MB raw image (compressed before upload)
     };
@@ -2447,7 +2448,7 @@
       });
 
       if (accomChecked) {
-        const accomFee = 150 * accomCount;
+        const accomFee = PORTAL_CONFIG.ACCOMMODATION_FEE_PER_PERSON * accomCount;
         total += accomFee;
         const countLabel = accomCount === 1 ? '1 Participant' : `${accomCount} Participants`;
         rows.push(`<div class="flex justify-between text-xs text-navy-800 gap-2"><span><strong>HOSTEL</strong> Outstation Accommodation (2 Days(22,23) &times; ${countLabel})</span><span class="font-semibold shrink-0">₹${accomFee}</span></div>`);
@@ -2687,7 +2688,7 @@
         }
       });
       if (accom) {
-        const accomFee = 250 * accomCount;
+        const accomFee = PORTAL_CONFIG.ACCOMMODATION_FEE_PER_PERSON * accomCount;
         const countLabel = accomCount === 1 ? '1 Participant' : `${accomCount} Participants`;
         total += accomFee;
         eventRows.push(`<tr><td class="border px-3 py-1.5 font-semibold">HSTL</td><td class="border px-3 py-1.5">UCEK Campus Hostel Accommodation (2 Days &times; ${countLabel})</td><td class="border px-3 py-1.5 text-right">₹${accomFee}</td></tr>`);
