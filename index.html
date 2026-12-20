@@ -13,6 +13,8 @@
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- QRCode.js for Dynamic Amount-Based UPI QR Generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -1031,7 +1033,7 @@
                   <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-navy-50 text-navy-800 px-2 py-0.5 rounded mb-1">
                     Girls Hospitality Desk
                   </span>
-                  <p class="font-serif text-sm font-bold text-navy-900">U. Sri Saty </p>
+                  <p class="font-serif text-sm font-bold text-navy-900">U. Sri Satya </p>
                   <p class="text-xs text-gray-600 mt-0.5">Student Coordinator, Dept. of ECE</p>
                 </div>
                 <a
@@ -1143,7 +1145,7 @@
             </div>
             <div>
               <label for="reg-gender" class="block text-xs font-semibold text-gray-700 mb-1">Gender <span class="text-crimson-700">*</span></label>
-              <select id="reg-gender" required class="w-full px-3 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:border-navy-800 bg-white">
+              <select id="reg-gender" required onchange="syncAccommodationAvailability()" class="w-full px-3 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:border-navy-800 bg-white">
                 <option value="">Select Gender</option>
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
@@ -1196,55 +1198,6 @@
             </div>
           </div>
 
-          <!-- Contest Team Members (Radio + Count + Member Details) -->
-          <div class="bg-navy-50 border border-gray-200 rounded p-4 space-y-3">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <span class="text-xs font-bold text-navy-900 uppercase tracking-wide">Contest Team Members</span>
-              <div class="flex items-center gap-4 text-xs sm:text-sm">
-                <label class="inline-flex items-center gap-1.5 cursor-pointer font-medium text-gray-800">
-                  <input type="radio" name="reg-team-mode" id="reg-team-no" value="no" checked onchange="onTeamModeChange()" class="w-4 h-4 accent-navy-800" />
-                  <span>Individual (1 Member)</span>
-                </label>
-                <label class="inline-flex items-center gap-1.5 cursor-pointer font-medium text-navy-900">
-                  <input type="radio" name="reg-team-mode" id="reg-team-yes" value="yes" onchange="onTeamModeChange()" class="w-4 h-4 accent-navy-800" />
-                  <span>Team Participation</span>
-                </label>
-              </div>
-            </div>
-
-            <p class="text-[11px] bg-gold-100/80 border border-gold-500/40 text-navy-900 rounded px-3 py-2 leading-relaxed">
-              <strong>Disclaimer:</strong> Team participation is applicable <strong>only</strong> for <strong>Paper Presentation</strong> (max 3, flat team fee), <strong>Project Expo</strong> (max 4, flat team fee), and <strong>Poster Presentation</strong> (max 2, per-person fee). Only the <strong>Poster Presentation</strong> fee is multiplied by the number of team members.
-            </p>
-
-            <div id="team-details-panel" class="hidden space-y-3 pt-2 border-t border-gray-200">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <label for="reg-team-count" class="text-xs font-semibold text-navy-900">
-                  Total Team Members Participating (including you) <span class="text-crimson-700">*</span>
-                </label>
-                <div class="flex items-center gap-2">
-                  <input
-                    type="number"
-                    id="reg-team-count"
-                    min="2"
-                    max="4"
-                    value="2"
-                    oninput="onTeamCountChange()"
-                    onchange="normalizeTeamCount(); onTeamCountChange()"
-                    class="w-20 px-2.5 py-1.5 text-sm text-center font-semibold border border-gray-300 rounded bg-white focus:outline-none focus:border-navy-800"
-                    aria-label="Total team members participating"
-                  />
-                  <span id="reg-team-count-hint" class="text-[11px] text-gray-500">(2–4 members)</span>
-                </div>
-              </div>
-
-              <p class="text-[11px] text-gray-600">
-                Member 1 is taken from your details above. Enter the <strong>Full Name</strong> and <strong>Roll Number / ID</strong> for each additional team member below:
-              </p>
-
-              <div id="team-members-inputs" class="space-y-2.5"></div>
-            </div>
-          </div>
-
           <!-- Section 2: Event Selection (Synced with Cart) -->
           <div class="pt-2">
             <h3 class="font-serif text-base font-bold text-navy-900 border-b border-gray-200 pb-2 mb-3">2. Select Workshops &amp; Contests</h3>
@@ -1253,9 +1206,63 @@
                 <p class="text-xs font-bold uppercase text-navy-800 mb-2">Hands-On Workshops <span class="normal-case font-medium text-gray-500">(Select up to 1)</span></p>
                 <div id="reg-workshops-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
               </div>
-              <div>
-                <p class="text-xs font-bold uppercase text-navy-800 mb-2">Technical Contests <span class="normal-case font-medium text-gray-500">(Select up to 1)</span></p>
-                <div id="reg-contests-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+              <div class="space-y-3">
+                <div>
+                  <p class="text-xs font-bold uppercase text-navy-800 mb-2">Technical Contests <span class="normal-case font-medium text-gray-500">(Select up to 1)</span></p>
+                  <div id="reg-contests-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                </div>
+
+                <!-- Contest Team Members (Radio + Count + Member Details) -->
+                <div id="team-section-box" class="bg-navy-50 border border-gray-200 rounded p-4 space-y-3 transition-opacity">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-navy-900 uppercase tracking-wide">Contest Team Members</span>
+                    <div class="flex items-center gap-4 text-xs sm:text-sm">
+                      <label class="inline-flex items-center gap-1.5 cursor-pointer font-medium text-gray-800">
+                        <input type="radio" name="reg-team-mode" id="reg-team-no" value="no" checked onchange="onTeamModeChange()" class="w-4 h-4 accent-navy-800" />
+                        <span>Individual (1 Member)</span>
+                      </label>
+                      <label id="reg-team-yes-label" class="inline-flex items-center gap-1.5 cursor-pointer font-medium text-navy-900">
+                        <input type="radio" name="reg-team-mode" id="reg-team-yes" value="yes" onchange="onTeamModeChange()" class="w-4 h-4 accent-navy-800" />
+                        <span>Team Participation</span>
+                      </label>
+                    </div>
+                  </div>
+                  <p id="team-disabled-hint" class="hidden text-[11px] font-medium text-gray-600 bg-white border border-gray-200 rounded px-3 py-1.5">
+                    Select a <strong>Technical Contest</strong> above (or Workshop + Contest) to enable the Team Participation option.
+                  </p>
+
+                  <p class="text-[11px] bg-gold-100/80 border border-gold-500/40 text-navy-900 rounded px-3 py-2 leading-relaxed">
+                    <strong>Disclaimer:</strong> Team participation is applicable <strong>only</strong> for <strong>Paper Presentation</strong> (max 3, flat team fee), <strong>Project Expo</strong> (max 4, flat team fee), and <strong>Poster Presentation</strong> (max 2, per-person fee). Only the <strong>Poster Presentation</strong> fee is multiplied by the number of team members.
+                  </p>
+
+                  <div id="team-details-panel" class="hidden space-y-3 pt-2 border-t border-gray-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <label for="reg-team-count" class="text-xs font-semibold text-navy-900">
+                        Total Team Members Participating (including you) <span class="text-crimson-700">*</span>
+                      </label>
+                      <div class="flex items-center gap-2">
+                        <input
+                          type="number"
+                          id="reg-team-count"
+                          min="2"
+                          max="4"
+                          value="2"
+                          oninput="onTeamCountChange()"
+                          onchange="normalizeTeamCount(); onTeamCountChange()"
+                          class="w-20 px-2.5 py-1.5 text-sm text-center font-semibold border border-gray-300 rounded bg-white focus:outline-none focus:border-navy-800"
+                          aria-label="Total team members participating"
+                        />
+                        <span id="reg-team-count-hint" class="text-[11px] text-gray-500">(2–4 members)</span>
+                      </div>
+                    </div>
+
+                    <p class="text-[11px] text-gray-600">
+                      Member 1 is taken from your details above. Enter the <strong>Full Name</strong> and <strong>Roll Number / ID</strong> for each additional team member below:
+                    </p>
+
+                    <div id="team-members-inputs" class="space-y-2.5"></div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1263,7 +1270,8 @@
           <!-- Section 3: Accommodation -->
           <div class="pt-2">
             <h3 class="font-serif text-base font-bold text-navy-900 border-b border-gray-200 pb-2 mb-3">3. Outstation Accommodation</h3>
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 bg-navy-50 border border-gray-200 rounded">
+            <div id="accom-status-notice" class="hidden mb-2 text-xs font-semibold px-3 py-2 rounded border"></div>
+            <div id="accom-box" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 bg-navy-50 border border-gray-200 rounded transition-opacity">
               <label for="reg-accom" class="flex items-start gap-3 cursor-pointer flex-1">
                 <input type="checkbox" id="reg-accom" onchange="onAccomToggle()" class="mt-1 w-4 h-4 accent-navy-800 shrink-0" />
                 <div class="text-xs sm:text-sm">
@@ -1376,31 +1384,41 @@
                 Scan using <strong>GPay, PhonePe, Paytm, or BHIM</strong>. Paying on mobile? Tap <strong>Download QR</strong> and import it from your gallery inside your UPI app.
               </p>
 
-              <!-- QR Image Container -->
-              <div class="inline-flex flex-col items-center justify-center bg-gray-50 border-2 border-dashed border-gray-300 rounded-md p-3">
+              <!-- Dynamic Amount-Based UPI QR Container -->
+              <div class="inline-flex flex-col items-center justify-center bg-gray-50 border-2 border-dashed border-gray-300 rounded-md p-3.5 min-w-[228px]">
+                <!-- Placeholder when Total = ₹0 -->
+                <div id="dynamic-qr-placeholder" class="w-48 h-48 flex flex-col items-center justify-center text-xs text-gray-500 p-3 text-center space-y-2">
+                  <svg class="w-10 h-10 text-navy-800/40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5zM13.5 13.5h.008v.008H13.5V13.5zm0 3h.008v.008H13.5V16.5zm3-3h.008v.008H16.5V13.5zm3 0h.008v.008H19.5V13.5zm0 3h.008v.008H19.5V16.5zm-3 3h.008v.008H16.5V19.5zm3 0h.008v.008H19.5V19.5z"/></svg>
+                  <span class="font-semibold text-navy-900">Select Events to Generate QR</span>
+                  <span class="text-[11px] leading-snug">Your dynamic UPI QR with the exact payable amount will appear here automatically.</span>
+                </div>
+
+                <!-- Generated Dynamic QR -->
+                <div id="dynamic-qr-wrap" class="hidden flex-col items-center">
+                  <div id="dynamic-qr-code" class="bg-white p-2.5 rounded border border-gray-200 shadow-xs"></div>
+                  <span id="dynamic-qr-caption" class="mt-2 inline-block bg-navy-900 text-gold-500 text-[11px] font-bold px-2.5 py-0.5 rounded">Dynamic UPI QR &bull; ₹0</span>
+                </div>
+
+                <!-- Fallback Static QR -->
                 <img
                   id="payment-qr-img"
                   src="qr-payment.jpeg"
                   alt="ESPARX 2K26 Official Payment QR Code"
-                  class="w-48 h-48 object-contain"
-                  onerror="this.classList.add('hidden'); document.getElementById('qr-missing-fallback').classList.remove('hidden');"
+                  class="hidden w-48 h-48 object-contain"
+                  onerror="this.classList.add('hidden');"
                 />
-                <div id="qr-missing-fallback" class="hidden w-48 h-48 flex flex-col items-center justify-center text-xs text-gray-500 p-3">
-                  <span class="font-bold text-navy-900 mb-1">QR Image Missing</span>
-                  <span>Place <code>qr-payment.jpeg</code> in this folder to display the UPI QR code.</span>
-                </div>
               </div>
 
               <!-- Account Name & Copyable UPI ID -->
               <div class="bg-navy-50 border border-gray-200 rounded p-3 text-left text-xs space-y-2">
                 <div>
                   <span class="text-gray-500 block text-[11px]">Account Holder Name</span>
-                  <strong id="display-upi-name" class="text-navy-900">Akkena Hemanth</strong>
+                  <strong id="display-upi-name" class="text-navy-900">PAPPU SAI SARAN</strong>
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-1 border-t border-gray-200">
                   <div>
                     <span class="text-gray-500 block text-[11px]">Official UPI ID</span>
-                    <code id="display-upi-id" class="font-mono font-bold text-navy-900 text-xs">7675950445-2@ibl</code>
+                    <code id="display-upi-id" class="font-mono font-bold text-navy-900 text-xs">9391166750-2@ybl</code>
                   </div>
                   <button type="button" id="copy-upi-btn" onclick="copyUpiId()" class="px-2.5 py-1.5 bg-navy-800 hover:bg-navy-900 text-white text-[11px] font-semibold rounded transition shrink-0">
                     Copy UPI ID
@@ -1408,16 +1426,26 @@
                 </div>
               </div>
 
-              <!-- Mobile Download QR Button -->
-              <a
-                id="download-qr-btn"
-                href="qr-payment.jpeg"
-                download="ESPARX-2K26-Payment-QR.png"
-                class="w-full inline-flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-600 text-navy-900 font-bold py-2 px-4 rounded text-xs transition shadow-sm"
-              >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                <span>Download QR Code (For Mobile UPI Apps)</span>
-              </a>
+              <!-- Mobile Direct UPI Pay & Download Dynamic QR Buttons -->
+              <div class="space-y-2">
+                <a
+                  id="upi-direct-pay-btn"
+                  href="#registration"
+                  class="hidden w-full inline-flex items-center justify-center gap-2 bg-navy-800 hover:bg-navy-900 text-white font-bold py-2 px-4 rounded text-xs transition shadow-sm"
+                >
+                  <span id="upi-direct-pay-label">Pay ₹0 via UPI App (Mobile)</span>
+                </a>
+                <button
+                  type="button"
+                  id="download-qr-btn"
+                  onclick="downloadDynamicQr()"
+                  disabled
+                  class="w-full inline-flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-600 disabled:opacity-50 disabled:cursor-not-allowed text-navy-900 font-bold py-2 px-4 rounded text-xs transition shadow-sm"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                  <span id="download-qr-label">Download Dynamic QR Code</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -1756,17 +1784,92 @@
     // -------------------------------------------------------------------------
     const PORTAL_CONFIG = {
       APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwfPL4B9R5ThqdyKvgJlmbswc39oNlk-VcBQEB2jZWBYfync70_L9DuxcVDBcKDxi_T/exec",
-      UPI_ID: "7675950445-2@ibl",
-      UPI_ACCOUNT_NAME: "Akkena  Hemanth",
+      UPI_ID: "9391166750-2@ybl",
+      UPI_ACCOUNT_NAME: "PAPPU SAI SARAN",
       QR_IMAGE_PATH: "qr-payment.jpeg",
       ACCOMMODATION_FEE_PER_PERSON: 250,      // Change accommodation fee per participant here
+      // Set any item to true to DISABLE it (marks it as Full / Registrations Closed)
+      DISABLED: {
+        WORKSHOPS: {
+          "WS-01": true, // VLSI Design
+          "WS-02": true, // PCB Designing
+          "WS-03": true, // Antenna Design and Analysis
+          "WS-04": false  // Documentation using LaTex
+        },
+        CONTESTS: {
+          "CT-01": false, // Paper Presentation
+          "CT-02": false, // Project Expo
+          "CT-03": false, // Poster Presentation
+          "CT-04": false, // ESPARX Technical Quiz
+          "CT-05": false  // Hackathon
+        },
+        ACCOMMODATION: {
+          BOYS: false,    // Set true to disable Boys Hostel Accommodation
+          GIRLS: true   // Set true to disable Girls Hostel Accommodation
+        }
+      },
       MAX_PDF_BYTES: 2 * 1024 * 1024,         // 2 MB max for PDF receipts
       MAX_IMAGE_INPUT_BYTES: 10 * 1024 * 1024 // Up to 10 MB raw image (compressed before upload)
     };
 
     
     const WORKSHOPS = [
-
+      {
+        id: "WS-01",
+        domain: "VLSI",
+        title: "VLSI Design",
+        partner: "Sudeep Gopavaram, Senior Design Engineer, Tata Electronics and Yechuri Ajay Kumar, LTSCT, L&T Semiconductor Tech.",
+        duration: "2 Days (22-23 December 2026)",
+        venue: "VLSI Laboratory, ECE Block",
+        fee: 400,
+        cert: "Official Joint Industry & UCEK ECE Certificate",
+        prereq: "Basic Digital Electronics & MOS circuits",
+        topics: [
+          "Introduction to the VLSI IC Design Flow and Semiconductor Ecosystem",
+          "Hands-on Session on Linux Fundamentals for VLSI",
+          "Hands-on Session on IC Layout Design using EDA Tools",
+          "Understanding Process Design Kits (PDKs) and Physical Verification (DRC/LVS)",
+          "Career Opportunities, Industry Growth, and Government of India's Semiconductor Initiatives",
+          "Overview between FPGA / ASIC / SoC",
+          "RTL Design Basics",
+          "Hands-on Session: Writing RTL for a Particular Design + Verification"
+        ],
+	poster: '<a href="poster1.jpeg" target="_blank" style="color: #00629B; font-weight: bold; text-decoration: none;">Click Here</a>'
+      },
+      {
+        id: "WS-02",
+        domain: "Embedded & IoT",
+        title: "PCB Designing",
+        partner: "Experts from ECE Dept. of UCEK",
+        duration: "2 Days (22-23 December 2026)",
+        venue: "Advanced Communication Lab",
+        fee: 150,
+        cert: "Official UCEK ECE Hands-On Certificate",
+        prereq: "No Prerequisites needed",
+        topics: [
+          "Hands-on KiCad",
+          "CopperCAM",
+          "Direct CNC Milling (Hands-on on machine)"
+        ]
+      },
+      {
+        id: "WS-03",
+        domain: "Communications",
+        title: "Antenna Design and Analysis",
+        partner: "Dr. K. Rama Devi, Assoc. Professor, UCEK",
+        duration: "2 Days (22-23 December 2026)",
+        venue: "Will be decided soon.",
+        fee: 150,
+        cert: "Official UCEK ECE Hands-On Certificate",
+        prereq: "No Prerequisites Needed",
+        topics: [
+          "Antenna design and analysis for Bio-Medical applications",
+          "Satellite and Radar applications",
+          "IoT applications"
+        ],
+        systemNote: "MATLAB software provided in our system.",
+        laptopNote: "Participants need to bring their own laptop for HFSS software."
+      },
       {
         id: "WS-04",
         domain: "AI & Robotics",
@@ -1774,7 +1877,7 @@
         partner: "Prof. B. T. Krishna",
         duration: "2 Days (22-23 December 2026)",
         venue: "VLSI Lab, ECE Block",
-        fee: 150,
+        fee: 250,
         cert: "Official UCEK ECE Hands-On Certificate",
         prereq: "No Prerequisites Needed",
         day1: "Will be discussed soon.",
@@ -1887,6 +1990,67 @@
         .replace(/'/g, '&#39;');
     }
 
+    function isWorkshopDisabled(id) {
+      return Boolean(PORTAL_CONFIG.DISABLED?.WORKSHOPS?.[id]);
+    }
+
+    function isContestDisabled(id) {
+      return Boolean(PORTAL_CONFIG.DISABLED?.CONTESTS?.[id]);
+    }
+
+    function isItemDisabled(id) {
+      return isWorkshopDisabled(id) || isContestDisabled(id);
+    }
+
+    function isAccomDisabledForGender(gender) {
+      const accCfg = PORTAL_CONFIG.DISABLED?.ACCOMMODATION || {};
+      if (accCfg.BOYS && accCfg.GIRLS) return true;
+      if (gender === 'Male' && accCfg.BOYS) return true;
+      if (gender === 'Female' && accCfg.GIRLS) return true;
+      return false;
+    }
+
+    function syncAccommodationAvailability() {
+      const gender = document.getElementById('reg-gender')?.value || '';
+      const accomCb = document.getElementById('reg-accom');
+      const accomBox = document.getElementById('accom-box');
+      const noticeEl = document.getElementById('accom-status-notice');
+      const accCfg = PORTAL_CONFIG.DISABLED?.ACCOMMODATION || {};
+      const disabled = isAccomDisabledForGender(gender);
+
+      if (accomCb) {
+        if (disabled && accomCb.checked) accomCb.checked = false;
+        accomCb.disabled = disabled;
+      }
+      if (accomBox) {
+        accomBox.classList.toggle('opacity-60', disabled);
+        accomBox.classList.toggle('bg-gray-100', disabled);
+        accomBox.classList.toggle('bg-navy-50', !disabled);
+      }
+      if (noticeEl) {
+        if (accCfg.BOYS && accCfg.GIRLS) {
+          noticeEl.textContent = 'On-campus hostel accommodation is currently full / closed for both Boys and Girls.';
+          noticeEl.className = 'mb-2 text-xs font-semibold px-3 py-2 rounded border bg-red-50 border-crimson-700/40 text-crimson-700';
+        } else if (disabled && gender === 'Male') {
+          noticeEl.textContent = 'Boys hostel accommodation is currently full / closed.';
+          noticeEl.className = 'mb-2 text-xs font-semibold px-3 py-2 rounded border bg-red-50 border-crimson-700/40 text-crimson-700';
+        } else if (disabled && gender === 'Female') {
+          noticeEl.textContent = 'Girls hostel accommodation is currently full / closed.';
+          noticeEl.className = 'mb-2 text-xs font-semibold px-3 py-2 rounded border bg-red-50 border-crimson-700/40 text-crimson-700';
+        } else if (accCfg.BOYS) {
+          noticeEl.textContent = 'Note: Boys hostel accommodation is currently full / closed (Girls accommodation is open).';
+          noticeEl.className = 'mb-2 text-xs font-semibold px-3 py-2 rounded border bg-gold-100/80 border-gold-500/50 text-navy-900';
+        } else if (accCfg.GIRLS) {
+          noticeEl.textContent = 'Note: Girls hostel accommodation is currently full / closed (Boys accommodation is open).';
+          noticeEl.className = 'mb-2 text-xs font-semibold px-3 py-2 rounded border bg-gold-100/80 border-gold-500/50 text-navy-900';
+        } else {
+          noticeEl.className = 'hidden mb-2 text-xs font-semibold px-3 py-2 rounded border';
+          noticeEl.textContent = '';
+        }
+      }
+      onAccomToggle();
+    }
+
     // -------------------------------------------------------------------------
     // 3. NAVIGATION & ROUTING
     // -------------------------------------------------------------------------
@@ -1927,7 +2091,7 @@
         renderRegistrationCheckboxes();
         syncTeamCountLimit();
         if (isTeamParticipationEnabled()) renderTeamMemberInputs();
-        updateFeeSummary();
+        syncAccommodationAvailability();
       }
 
       if (updateHash) {
@@ -2017,13 +2181,17 @@
         : WORKSHOPS.filter(w => w.domain === state.workshopFilter);
 
       container.innerHTML = filtered.map(w => {
-        const isSelected = state.selectedItems.has(w.id);
+        const disabled = isWorkshopDisabled(w.id);
+        const isSelected = !disabled && state.selectedItems.has(w.id);
         return `
-          <div class="bg-white border border-gray-200 rounded shadow-sm flex flex-col justify-between overflow-hidden">
+          <div class="bg-white border border-gray-200 rounded shadow-sm flex flex-col justify-between overflow-hidden ${disabled ? 'opacity-75' : ''}">
             <div class="p-5 space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-bold bg-navy-900 text-white px-2.5 py-0.5 rounded">${w.id}</span>
-                <span class="text-xs font-semibold text-navy-800 bg-navy-50 px-2.5 py-0.5 rounded">${w.domain}</span>
+                <div class="flex items-center gap-1.5">
+                  ${disabled ? '<span class="text-[11px] font-bold bg-red-100 text-crimson-700 px-2 py-0.5 rounded">Closed</span>' : ''}
+                  <span class="text-xs font-semibold text-navy-800 bg-navy-50 px-2.5 py-0.5 rounded">${w.domain}</span>
+                </div>
               </div>
               <h3 class="font-serif text-lg font-bold text-navy-900 leading-snug">${w.title}</h3>
               <div class="text-xs text-gray-600 space-y-1.5 pt-1">
@@ -2041,8 +2209,8 @@
                 <button type="button" onclick="openWorkshopSyllabus('${w.id}')" class="px-3 py-1.5 text-xs font-semibold text-navy-900 bg-white border border-navy-800 rounded hover:bg-navy-50 transition">
                   View Official Syllabus
                 </button>
-                <button type="button" onclick="toggleCartItem('${w.id}')" class="px-3 py-1.5 text-xs font-bold rounded transition ${isSelected ? 'bg-green-700 text-white hover:bg-green-800' : 'bg-gold-500 text-navy-900 hover:bg-gold-600'}">
-                  ${isSelected ? '✓ Added' : 'Add to Registration'}
+                <button type="button" ${disabled ? 'disabled' : `onclick="toggleCartItem('${w.id}')"`} class="px-3 py-1.5 text-xs font-bold rounded transition ${disabled ? 'bg-gray-200 text-gray-500 cursor-not-allowed' : (isSelected ? 'bg-green-700 text-white hover:bg-green-800' : 'bg-gold-500 text-navy-900 hover:bg-gold-600')}">
+                  ${disabled ? 'Closed' : (isSelected ? '✓ Added' : 'Add to Registration')}
                 </button>
               </div>
             </div>
@@ -2068,12 +2236,14 @@
         : CONTESTS.filter(c => c.category === state.contestFilter);
 
       container.innerHTML = filtered.map(c => {
-        const isSelected = state.selectedItems.has(c.id);
+        const disabled = isContestDisabled(c.id);
+        const isSelected = !disabled && state.selectedItems.has(c.id);
         return `
-          <div class="bg-white border border-gray-200 rounded shadow-sm flex flex-col justify-between overflow-hidden">
+          <div class="bg-white border border-gray-200 rounded shadow-sm flex flex-col justify-between overflow-hidden ${disabled ? 'opacity-75' : ''}">
             <div class="p-5 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-bold bg-navy-900 text-white px-2.5 py-0.5 rounded">${c.id}</span>
+                ${disabled ? '<span class="text-[11px] font-bold bg-red-100 text-crimson-700 px-2 py-0.5 rounded">Closed</span>' : ''}
               </div>
               <h3 class="font-serif text-base font-bold text-navy-900 leading-snug">${c.title}</h3>
               <div class="text-xs text-gray-600 space-y-1 pt-1">
@@ -2090,8 +2260,8 @@
               <button type="button" onclick="openContestRules('${c.id}')" class="px-3 py-1.5 text-xs font-semibold text-navy-900 bg-white border border-navy-800 rounded hover:bg-navy-50 transition">
                 Rules &amp; Guidelines
               </button>
-              <button type="button" onclick="toggleCartItem('${c.id}')" class="px-3 py-1.5 text-xs font-bold rounded transition ${isSelected ? 'bg-green-700 text-white hover:bg-green-800' : 'bg-gold-500 text-navy-900 hover:bg-gold-600'}">
-                ${isSelected ? '✓ Added' : 'Add to Registration'}
+              <button type="button" ${disabled ? 'disabled' : `onclick="toggleCartItem('${c.id}')"`} class="px-3 py-1.5 text-xs font-bold rounded transition ${disabled ? 'bg-gray-200 text-gray-500 cursor-not-allowed' : (isSelected ? 'bg-green-700 text-white hover:bg-green-800' : 'bg-gold-500 text-navy-900 hover:bg-gold-600')}">
+                ${disabled ? 'Closed' : (isSelected ? '✓ Added' : 'Add to Registration')}
               </button>
             </div>
           </div>
@@ -2125,6 +2295,11 @@
     }
 
     function toggleCartItem(id) {
+      if (isItemDisabled(id)) {
+        state.selectedItems.delete(id);
+        showToast(`${id} registrations are currently closed.`, false);
+        return;
+      }
       if (state.selectedItems.has(id)) {
         state.selectedItems.delete(id);
         showToast(`Removed ${id} from Registration.`, true);
@@ -2190,25 +2365,35 @@
       const wsList = document.getElementById('reg-workshops-list');
       const ctList = document.getElementById('reg-contests-list');
 
-      wsList.innerHTML = WORKSHOPS.map(w => `
-        <label class="flex items-start gap-2.5 p-2.5 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer text-xs">
-          <input type="checkbox" value="${w.id}" ${state.selectedItems.has(w.id) ? 'checked' : ''} onchange="onRegCheckboxChange('${w.id}', this.checked)" class="mt-0.5 accent-navy-800" />
-          <div>
-            <span class="font-bold text-navy-900">${w.id}:</span> ${w.title}
-            <span class="block text-navy-800 font-semibold">₹${w.fee}</span>
-          </div>
-        </label>
-      `).join('');
+      wsList.innerHTML = WORKSHOPS.map(w => {
+        const disabled = isWorkshopDisabled(w.id);
+        if (disabled) state.selectedItems.delete(w.id);
+        return `
+          <label class="flex items-start gap-2.5 p-2.5 border border-gray-200 rounded text-xs ${disabled ? 'bg-gray-100 opacity-60 cursor-not-allowed' : 'hover:bg-gray-50 cursor-pointer'}">
+            <input type="checkbox" value="${w.id}" ${disabled ? 'disabled' : ''} ${!disabled && state.selectedItems.has(w.id) ? 'checked' : ''} onchange="onRegCheckboxChange('${w.id}', this.checked)" class="mt-0.5 accent-navy-800" />
+            <div>
+              <span class="font-bold text-navy-900">${w.id}:</span> ${w.title}
+              ${disabled ? '<span class="ml-1 text-[10px] font-bold text-crimson-700 uppercase">(Closed)</span>' : ''}
+              <span class="block text-navy-800 font-semibold">₹${w.fee}</span>
+            </div>
+          </label>
+        `;
+      }).join('');
 
-      ctList.innerHTML = CONTESTS.map(c => `
-        <label class="flex items-start gap-2.5 p-2.5 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer text-xs">
-          <input type="checkbox" value="${c.id}" ${state.selectedItems.has(c.id) ? 'checked' : ''} onchange="onRegCheckboxChange('${c.id}', this.checked)" class="mt-0.5 accent-navy-800" />
-          <div>
-            <span class="font-bold text-navy-900">${c.id}:</span> ${c.title}
-            <span class="block text-navy-800 font-semibold">₹${c.fee}</span>
-          </div>
-        </label>
-      `).join('');
+      ctList.innerHTML = CONTESTS.map(c => {
+        const disabled = isContestDisabled(c.id);
+        if (disabled) state.selectedItems.delete(c.id);
+        return `
+          <label class="flex items-start gap-2.5 p-2.5 border border-gray-200 rounded text-xs ${disabled ? 'bg-gray-100 opacity-60 cursor-not-allowed' : 'hover:bg-gray-50 cursor-pointer'}">
+            <input type="checkbox" value="${c.id}" ${disabled ? 'disabled' : ''} ${!disabled && state.selectedItems.has(c.id) ? 'checked' : ''} onchange="onRegCheckboxChange('${c.id}', this.checked)" class="mt-0.5 accent-navy-800" />
+            <div>
+              <span class="font-bold text-navy-900">${c.id}:</span> ${c.title}
+              ${disabled ? '<span class="ml-1 text-[10px] font-bold text-crimson-700 uppercase">(Closed)</span>' : ''}
+              <span class="block text-navy-800 font-semibold">₹${c.fee}</span>
+            </div>
+          </label>
+        `;
+      }).join('');
     }
 
     function onRegCheckboxChange(id, checked) {
@@ -2244,7 +2429,38 @@
       return selectedLimits.length > 0 ? Math.min(...selectedLimits) : 4;
     }
 
+    function hasSelectedContest() {
+      return CONTESTS.some(c => state.selectedItems.has(c.id));
+    }
+
+    function syncTeamAvailability() {
+      const allowTeam = hasSelectedContest();
+      const yesRadio = document.getElementById('reg-team-yes');
+      const noRadio = document.getElementById('reg-team-no');
+      const yesLabel = document.getElementById('reg-team-yes-label');
+      const hintEl = document.getElementById('team-disabled-hint');
+      const panel = document.getElementById('team-details-panel');
+
+      if (yesRadio) {
+        yesRadio.disabled = !allowTeam;
+        if (!allowTeam && yesRadio.checked) {
+          yesRadio.checked = false;
+          if (noRadio) noRadio.checked = true;
+          if (panel) panel.classList.add('hidden');
+        }
+      }
+      if (yesLabel) {
+        yesLabel.classList.toggle('opacity-50', !allowTeam);
+        yesLabel.classList.toggle('cursor-not-allowed', !allowTeam);
+        yesLabel.classList.toggle('cursor-pointer', allowTeam);
+      }
+      if (hintEl) {
+        hintEl.classList.toggle('hidden', allowTeam);
+      }
+    }
+
     function syncTeamCountLimit() {
+      syncTeamAvailability();
       const countInput = document.getElementById('reg-team-count');
       const hintEl = document.getElementById('reg-team-count-hint');
       const maxSize = getAllowedMaxTeamSize();
@@ -2406,6 +2622,117 @@
       totalEl.textContent = `₹${total}`;
       if (qrBadgeEl) qrBadgeEl.textContent = `Pay ₹${total}`;
       if (inlineAmtEl) inlineAmtEl.textContent = `₹${total}`;
+      updateDynamicPaymentQr(total);
+    }
+
+    let lastDynamicQrAmount = -1;
+
+    function buildUpiPaymentUri(amount) {
+      const pa = encodeURIComponent(PORTAL_CONFIG.UPI_ID);
+      const pn = encodeURIComponent(PORTAL_CONFIG.UPI_ACCOUNT_NAME);
+      const tn = encodeURIComponent("ESPARX 2K26 Registration");
+      const amtStr = Number(amount).toFixed(2);
+      return `upi://pay?pa=${pa}&pn=${pn}&am=${amtStr}&cu=INR&tn=${tn}`;
+    }
+
+    function updateDynamicPaymentQr(amount) {
+      const placeholderEl = document.getElementById('dynamic-qr-placeholder');
+      const qrWrapEl = document.getElementById('dynamic-qr-wrap');
+      const qrCodeEl = document.getElementById('dynamic-qr-code');
+      const qrCaptionEl = document.getElementById('dynamic-qr-caption');
+      const fallbackImgEl = document.getElementById('payment-qr-img');
+      const directPayBtn = document.getElementById('upi-direct-pay-btn');
+      const directPayLabel = document.getElementById('upi-direct-pay-label');
+      const downloadBtn = document.getElementById('download-qr-btn');
+      const downloadLabel = document.getElementById('download-qr-label');
+
+      if (!qrCodeEl) return;
+      lastDynamicQrAmount = amount;
+
+      if (!amount || amount <= 0) {
+        if (placeholderEl) placeholderEl.classList.remove('hidden');
+        if (qrWrapEl) { qrWrapEl.classList.add('hidden'); qrWrapEl.classList.remove('flex'); }
+        if (fallbackImgEl) fallbackImgEl.classList.add('hidden');
+        if (directPayBtn) directPayBtn.classList.add('hidden');
+        if (downloadBtn) downloadBtn.disabled = true;
+        if (downloadLabel) downloadLabel.textContent = 'Download Dynamic QR Code';
+        return;
+      }
+
+      const upiUri = buildUpiPaymentUri(amount);
+      if (directPayBtn) {
+        directPayBtn.href = upiUri;
+        directPayBtn.classList.remove('hidden');
+      }
+      if (directPayLabel) directPayLabel.textContent = `Pay ₹${amount} via UPI App (Mobile)`;
+      if (downloadBtn) downloadBtn.disabled = false;
+      if (downloadLabel) downloadLabel.textContent = `Download ₹${amount} QR Code (For Mobile UPI Apps)`;
+      if (qrCaptionEl) qrCaptionEl.textContent = `Dynamic UPI QR • ₹${amount}`;
+
+      if (typeof window.QRCode === 'function') {
+        if (placeholderEl) placeholderEl.classList.add('hidden');
+        if (fallbackImgEl) fallbackImgEl.classList.add('hidden');
+        if (qrWrapEl) { qrWrapEl.classList.remove('hidden'); qrWrapEl.classList.add('flex'); }
+        qrCodeEl.innerHTML = '';
+        new window.QRCode(qrCodeEl, {
+          text: upiUri,
+          width: 192,
+          height: 192,
+          colorDark: '#0b2241',
+          colorLight: '#ffffff',
+          correctLevel: window.QRCode.CorrectLevel.M
+        });
+      } else {
+        // Offline fallback to static QR image
+        if (placeholderEl) placeholderEl.classList.add('hidden');
+        if (qrWrapEl) { qrWrapEl.classList.add('hidden'); qrWrapEl.classList.remove('flex'); }
+        if (fallbackImgEl) fallbackImgEl.classList.remove('hidden');
+      }
+    }
+
+    function downloadDynamicQr() {
+      if (!lastDynamicQrAmount || lastDynamicQrAmount <= 0) return;
+      const qrCodeEl = document.getElementById('dynamic-qr-code');
+      const srcCanvas = qrCodeEl ? qrCodeEl.querySelector('canvas') : null;
+      const srcImg = qrCodeEl ? qrCodeEl.querySelector('img') : null;
+      const drawSource = srcCanvas || (srcImg && srcImg.complete ? srcImg : null);
+
+      if (!drawSource) {
+        showToast('QR code is still loading. Please try again.', false);
+        return;
+      }
+
+      // Export clean white-padded PNG with amount header for easy mobile UPI gallery import
+      const pad = 24;
+      const headerH = 44;
+      const footerH = 34;
+      const qrSize = 240;
+      const out = document.createElement('canvas');
+      out.width = qrSize + pad * 2;
+      out.height = qrSize + pad * 2 + headerH + footerH;
+      const ctx = out.getContext('2d');
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, out.width, out.height);
+
+      ctx.fillStyle = '#0b2241';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`ESPARX 2K26 — Pay ₹${lastDynamicQrAmount}`, out.width / 2, 32);
+
+      ctx.drawImage(drawSource, pad, headerH + 8, qrSize, qrSize);
+
+      ctx.fillStyle = '#374151';
+      ctx.font = '12px monospace';
+      ctx.fillText(PORTAL_CONFIG.UPI_ID, out.width / 2, headerH + qrSize + 32);
+
+      const link = document.createElement('a');
+      link.download = `ESPARX-2K26-UPI-QR-Rs${lastDynamicQrAmount}.png`;
+      link.href = out.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast(`Downloaded ₹${lastDynamicQrAmount} UPI QR code.`, false);
     }
 
     function copyUpiId() {
@@ -2591,6 +2918,11 @@
         errBox.classList.remove('hidden');
         return;
       }
+      if (accom && isAccomDisabledForGender(gender)) {
+        errBox.textContent = `${gender} hostel accommodation is currently full / closed.`;
+        errBox.classList.remove('hidden');
+        return;
+      }
 
       if (!/^\d{12}$/.test(utr)) {
         errBox.textContent = "Please enter a valid 12-digit numeric UTR / UPI Reference Number from your payment receipt.";
@@ -2751,7 +3083,7 @@
         // Reset form and cart after verified save
         document.getElementById('registration-form').reset();
         onTeamModeChange();
-        onAccomToggle();
+        syncAccommodationAvailability();
         state.selectedItems.clear();
         state.preparedProof = null;
         document.getElementById('proof-status').className = "text-[11px] text-gray-500 mt-1";
@@ -3018,7 +3350,7 @@ function initPortal() {
         if (upiIdEl)   upiIdEl.textContent   = PORTAL_CONFIG.UPI_ID;
         if (upiNameEl) upiNameEl.textContent = PORTAL_CONFIG.UPI_ACCOUNT_NAME;
         if (qrImgEl)   qrImgEl.src           = PORTAL_CONFIG.QR_IMAGE_PATH;
-        if (qrDlEl)    qrDlEl.href           = PORTAL_CONFIG.QR_IMAGE_PATH;
+        // Dynamic QR download is handled by downloadDynamicQr()
       }
 
       const initSteps = [
